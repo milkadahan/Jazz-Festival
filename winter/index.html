@@ -4709,6 +4709,8 @@ document.getElementById('panelGenre').textContent  = data.genre  || '';
     @media (max-width: 768px) {
       .hero-main-logo { width: 100%; max-width: 440px; }
       .hero-main-content { top: auto; padding-top: 28px; padding-inline: 12px; }
+      /* portrait crop: keep the moon, the ferris wheel and the right palms in frame */
+      .hero-bg-video, .hero-bg-fallback { object-position: 76% center !important; }
     }
     /* Free-entry Pass + hotel-package banners: plain winter rectangles until the
        client sends winter artwork for them */
@@ -4735,6 +4737,8 @@ document.getElementById('panelGenre').textContent  = data.genre  || '';
     /* no visible scrollbar anywhere — pages still scroll normally (Milka, 23.12) */
     * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
     ::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+    /* some pages paint these with their own violet gradient — force the flat pink */
+    .nav-btn-primary, .cta-btn, .contact-submit { background: #E873AE !important; color: #422580 !important; }
     .ticker-bar { background: #4D0CFE; }
     .ticker-label { color: #FEAA6B; }
     /* footer legal links: summer used --teal (now red) — unreadable on plum */
