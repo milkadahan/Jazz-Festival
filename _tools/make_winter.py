@@ -45,7 +45,7 @@ COLOR_MAP = {
     "F3E9D6": "F3E3F2",  # --bg2
     "FFFDF8": "FFFCFE",  # --card-bg / --on-accent
     "F8F4EE": "FAF3FA", "F3F1EA": "F5EEF5", "F2EBE8": "F4EAF3", "F5EFE6": "F7EEF6",
-    "FFF7E7": "FDF0FA", "D5C9B0": "D9C8E8", "C5B09A": "C3B2DA",
+    "FFF7E7": "FDF0FA", "FFDCC0": "F3CFEA", "D5C9B0": "D9C8E8", "C5B09A": "C3B2DA",
     # text variants (contrast-checked on the light background)
     "CF4943": "4D0CFE",  # --orange-btn
     "C93C36": "3F0AD6",  # --orange-text
@@ -102,6 +102,10 @@ ASSET_SWAP = {
     "../Graphig assets/corner-subtract.svg": "./assets/corner-subtract.svg",
     "../Graphig assets/icons/check-circle.svg": "./assets/icons/check-circle.svg",
     "../Graphig assets/icons/outline-calendar.svg": "./assets/icons/outline-calendar.svg",
+    # merch photos re-made in winter colours (Magnific, from the summer photos + the client poster)
+    **{f"../Graphig assets/merch/merch-{k}.jpg": f"./assets/merch/merch-{k}.jpg"
+       for k in ("shirt", "bottle", "cap", "hoodie", "poster", "tote")},
+    "../Graphig assets/merch/merch-vinyl-home.png": "./assets/merch/merch-vinyl-home.png",
 }
 
 WINTER_STYLE = """
@@ -129,6 +133,8 @@ INDEX_STYLE = """
   <style id="winter-theme-home">
     /* winter hero lockup (client artwork) is wide ~3:1 instead of the 1.34:1 "40" mark */
     .hero-main-logo { width: min(820px, 62vw, 150vh); }
+    /* no "scroll down" cue in the hero (Milka, 23.12) */
+    .hero-scroll-cue { display: none !important; }
     /* corner date tag removed — the date sits in the lockup; logo moves up */
     .hero-main-content { top: 33%; }
     @media (max-width: 768px) {

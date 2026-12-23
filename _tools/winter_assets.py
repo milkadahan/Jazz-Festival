@@ -39,6 +39,7 @@ K = 1.25                  # px per page unit for silhouettes (uniform)
 SX = W / 1080.0           # horizontal stretch for the smooth hill shapes
 BASE = 1610.0             # page y of the poster's ground line
 FPS, SECONDS = 24, 10
+WHEEL_SCALE = 1.35        # ferris wheel drawn 35% larger than in the poster (Milka, 23.12)
 
 
 def rgb(c):
@@ -236,10 +237,11 @@ def build_layers(src_page):
         return render(pg, pymupdf.Matrix(scale, scale), r), r
 
     sprites = {}
-    for k in ("plane", "palmsL", "hotels", "wheel", "lighthouse", "palmsR"):
+    for k in ("plane", "palmsL", "hotels", "lighthouse", "palmsR"):
         sprites[k] = sprite(groups[k])
-    birds = [sprite([p]) for p in groups["birds"]]
-    plane_big = sprite(groups["plane"], K * 1.8)   # flies across the sky, a bit larger to read
+    sprites["wheel"] = sprite(groups["wheel"], K * WHEEL_SCALE)   # a bit bigger so the turning reads
+    birds = [sprite([p], K * 2) for p in groups["birds"]]          # hi-res: they grow as they fly off
+    plane_big = sprite(groups["plane"], K * 2.3)
     moon_s = sprite(moon)
     return dict(top=top, red=red_l, peach=peach_l, pink=pink_l, ground=ground_l,
                 sprites=sprites, birds=birds, moon=moon_s, plane_big=plane_big)
@@ -289,6 +291,26 @@ def glow_sprite(radius, power=2.2, color=(255, 255, 255)):
     return Image.fromarray(img, "RGBA")
 
 
+def airliner(length):
+    """Side-view airliner silhouette in plum, nose to the right, `length` px long."""
+    ss = 4
+    u = length * ss / 100.0
+    w, h = int(110 * u), int(50 * u)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    def P(pts):
+        return [(w / 2 + x * u, h / 2 + y * u) for x, y in pts]
+    c = PLUM + (255,)
+    d.polygon(P([(6, -3), (-6, -12), (-1, -12), (15, -4)]), fill=c)                # far wing
+    d.polygon(P([(-48, -2), (-40, -4.5), (30, -5), (42, -4), (48.5, -1.5), (50, 0.5),
+                 (47, 3.5), (30, 5), (-40, 4), (-48, 2)]), fill=c)                    # fuselage
+    d.polygon(P([(-46, -2), (-50, -19), (-44, -19), (-33, -4)]), fill=c)             # tail fin
+    d.polygon(P([(-43, 1), (-50, 6.5), (-45, 6.5), (-35, 2)]), fill=c)              # stabiliser
+    d.polygon(P([(8, 2), (-13, 19), (-6, 19), (18, 3)]), fill=c)                     # near wing
+    d.ellipse(P([(-4, 7.5), (6, 11.5)]), fill=c)                                       # engine
+    return im.resize((w // ss, h // ss), Image.LANCZOS)
+
+
 def sway(img, t, amp, phase, pad):
     """Bend a palm sprite in the wind: the crown moves most, the trunk base stays put
     (row shift ∝ height²), plus a faster flutter in the fronds. Bilinear, sub-pixel."""
@@ -323,14 +345,14 @@ class Wheel:
         self.rect = rect
         self.hub = (rect.x0 + 1 + 34.6, rect.y0 + 1 + 30.9)    # page units
         self.w, self.h = sprite_img.size
-        self.px = K                                            # sprite px per unit
-        hx, hy = (self.hub[0] - rect.x0) * K, (self.hub[1] - rect.y0) * K
+        S = self.px = K * WHEEL_SCALE                          # sprite px per unit
+        hx, hy = (self.hub[0] - rect.x0) * S, (self.hub[1] - rect.y0) * S
         self.hc = (hx, hy)
         # static: original pixels outside the turning disk (base, booths, leg feet)
         a = np.array(sprite_img)
         yy, xx = np.mgrid[0:self.h, 0:self.w]
-        d = np.sqrt((xx - hx) ** 2 + (yy - hy) ** 2) / K
-        keep = (d > 34.8) | ((yy - hy) / K > 33.0)
+        d = np.sqrt((xx - hx) ** 2 + (yy - hy) ** 2) / S
+        keep = (d > 34.8) | ((yy - hy) / S > 33.0)
         a[..., 3] = np.where(keep, a[..., 3], 0)
         self.static = Image.fromarray(a, "RGBA")
         self.legs = self._legs()
@@ -411,15 +433,25 @@ class Scene:
             self.palms.append((img, place_x(r), place_y(r), ph))
         wimg, wr = L["sprites"]["wheel"]
         self.wheel = Wheel(wimg, wr)
-        self.wheel_xy = (place_x(wr), place_y(wr))
-        self.plane, _ = L["plane_big"]
-        # birds keep their position relative to the moon
-        self.birds = []
+        # same centre as in the poster, standing on the ground line
+        self.wheel_xy = (round((wr.x0 + wr.x1) / 2 * SX - wimg.width / 2),
+                         round(HORIZON - (BASE - wr.y0) * K * WHEEL_SCALE))
+        # plane: a clean side-view airliner, nose pointing +x (rotated to the heading per frame)
+        self.plane = airliner(120)
+        # birds: lift off from around the moon, then spread out and climb across the sky.
+        # Each bird runs its own 5 s life (2 per loop), staggered, so the flock is continuous.
+        rng = np.random.default_rng(5)
         mcx, mcy = (mr.x0 + mr.x1) / 2, (mr.y0 + mr.y1) / 2
-        for i, (img, r) in enumerate(L["birds"]):
-            bx = self.moon_c[0] + ((r.x0 + r.x1) / 2 - mcx) * K
-            by = self.moon_c[1] + ((r.y0 + r.y1) / 2 - mcy) * K
-            self.birds.append((img, bx, by, (i * 0.137) % 1.0))
+        src = L["birds"]
+        self.birds = []
+        for i in range(26):
+            img, r = src[i % len(src)]
+            sx = self.moon_c[0] + ((r.x0 + r.x1) / 2 - mcx) * K + rng.normal(0, 18)
+            sy = self.moon_c[1] + ((r.y0 + r.y1) / 2 - mcy) * K + rng.normal(0, 12)
+            ang = math.radians(rng.uniform(-168, -40))      # mostly up-and-left, some up-right
+            dist = rng.uniform(650, 1500)
+            self.birds.append(dict(img=img, sx=sx, sy=sy, ang=ang, dist=dist,
+                                   off=i / 26.0, ph=rng.uniform(0, 1), curl=rng.uniform(-0.25, 0.25)))
         self._make_waves()
 
     def _make_waves(self):
@@ -475,6 +507,58 @@ class Scene:
         over = over.filter(ImageFilter.GaussianBlur(0.8))
         img.alpha_composite(over, (0, HORIZON))
 
+    def _plane(self, img, t):
+        """Cruises left → right above the logo, climbing slightly; nose aligned with the
+        path, blinking light, fading contrail. Off-screen for the last 10% of the loop."""
+        u = t / 0.9
+        if u >= 1:
+            return
+        pw, ph = self.plane.size
+        x0, x1 = -pw - 60, W + pw + 60
+        def pos(v):
+            return x0 + (x1 - x0) * v, 300 - 250 * v - 40 * math.sin(math.pi * v)
+        x, y = pos(u)
+        xa, ya = pos(min(u + 0.002, 1))
+        heading = math.degrees(math.atan2(ya - y, xa - x))          # screen angle of travel
+        # nose follows the direction of travel (PIL rotates counter-clockwise)
+        pl = self.plane.rotate(-heading, resample=Image.BICUBIC, expand=True)
+        hr = math.radians(heading)
+        tail = (x - math.cos(hr) * pw * 0.42, y - math.sin(hr) * pw * 0.42)
+        over = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(over)
+        # contrail: a thin lilac line trailing behind, fading out
+        n = 40
+        for i in range(n):
+            v0, v1 = max(u - 0.012 * (i + 1), 0), max(u - 0.012 * i, 0)
+            if v1 <= 0:
+                break
+            p0, p1 = pos(v0), pos(v1)
+            a = int(70 * (1 - i / n) ** 1.6)
+            d.line([(p0[0] - (x - tail[0]), p0[1] - (y - tail[1])),
+                    (p1[0] - (x - tail[0]), p1[1] - (y - tail[1]))], fill=LILAC + (a,), width=3)
+        img.alpha_composite(over.filter(ImageFilter.GaussianBlur(1.2)))
+        img.alpha_composite(pl, (int(x - pl.width / 2), int(y - pl.height / 2)))
+        if (t * 10) % 1.0 < 0.18:                                     # strobe light, 1 Hz
+            ImageDraw.Draw(img).ellipse([x - 2.5, y - 1.5, x + 2.5, y + 3.5], fill=(255, 255, 255, 255))
+
+    def _birds(self, img, t):
+        tau = 2 * math.pi
+        for b in self.birds:
+            p = (2 * t + b["off"]) % 1.0
+            e = p ** 1.15
+            a = b["ang"] + b["curl"] * e
+            x = b["sx"] + b["dist"] * e * math.cos(a) + 8 * math.sin(tau * (4 * t + b["ph"]))
+            y = b["sy"] + b["dist"] * e * math.sin(a) - 120 * e
+            alpha = min(1.0, p / 0.08) * min(1.0, (1 - p) / 0.25)
+            scale = 0.6 + 0.9 * e                                      # sprite is 2× — 1.2×…3× poster size
+            flap = 0.5 + 0.5 * abs(math.cos(tau * (10 * t + b["ph"])))
+            im = b["img"]
+            bw = max(2, round(im.width * scale))
+            bh = max(2, round(im.height * scale * flap))
+            s = np.array(im.resize((bw, bh), Image.BILINEAR))
+            s[..., 3] = (s[..., 3] * alpha).astype(np.uint8)
+            img.alpha_composite(Image.fromarray(s), (round(x - bw / 2), round(y - bh / 2)))
+
     def frame(self, t):
         tau = 2 * math.pi
         img = self.sky.copy()
@@ -486,26 +570,14 @@ class Scene:
         img.alpha_composite(Image.fromarray(a), (int(self.moon_c[0] - gs / 2), int(self.moon_c[1] - gs / 2)))
         img.alpha_composite(self.moon_img, (self.moon_x, self.moon_y))
         img.alpha_composite(self.hills)
-        # plane: crosses left → right, climbing gently, in 85% of the loop (off-screen the rest)
-        u = t / 0.85
-        if u < 1:
-            pw, ph = self.plane.size
-            x = -pw - 40 + (W + 2 * pw + 80) * u
-            y = 905 - 330 * u + 6 * math.sin(tau * 3 * t)
-            img.alpha_composite(self.plane, (int(x), int(y)))
+        self._plane(img, t)
         img.alpha_composite(self.static)
-        wi = self.wheel.frame(-tau * t * (4 / Wheel.N))   # 4 gondola-steps per loop → seamless
+        wi = self.wheel.frame(-tau * t * (6 / Wheel.N))   # 6 gondola-steps (90°) per loop → seamless
         img.alpha_composite(wi, self.wheel_xy)
         for pimg, px, py, ph in self.palms:
             pad = 16
-            img.alpha_composite(sway(pimg, t, 11.0, ph, pad), (px - pad, py))
-        for bimg, bx, by, ph in self.birds:
-            dx = 12 * math.sin(tau * (2 * t + ph))
-            dy = 7 * math.cos(tau * (2 * t + ph))
-            flap = 0.55 + 0.45 * abs(math.cos(tau * (8 * t + ph)))
-            bh = max(2, round(bimg.height * flap))
-            b = bimg.resize((bimg.width, bh), Image.BILINEAR)
-            img.alpha_composite(b, (round(bx - b.width / 2 + dx), round(by - bh / 2 + dy)))
+            img.alpha_composite(sway(pimg, t, 13.0, ph, pad), (px - pad, py))
+        self._birds(img, t)
         self._sea(img, t)
         ImageDraw.Draw(img).rectangle([0, HORIZON - 2, W, HORIZON + 8], fill=PLUM + (255,))
         return img.convert("RGB")

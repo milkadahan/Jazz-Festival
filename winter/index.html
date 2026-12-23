@@ -3064,7 +3064,7 @@
       <!-- תקליט — פריט דגל, ראשון מימין -->
       <a class="merch-card merch-card-featured" href="./merch.html" aria-label="תקליט הפסטיבל — רכישה">
         <div class="merch-img">
-          <img src="../Graphig assets/merch/merch-vinyl-home.png" alt="תקליט הפסטיבל — מהדורת 40 שנה" width="1000" height="1000" loading="lazy">
+          <img src="./assets/merch/merch-vinyl-home.png" alt="תקליט הפסטיבל — מהדורת 40 שנה" width="1000" height="1000" loading="lazy">
         </div>
         <div class="merch-body">
           <div class="merch-name">תקליט הפסטיבל — מהדורת אספנים</div>
@@ -3075,7 +3075,7 @@
       <!-- כובע -->
       <a class="merch-card" href="./merch.html" aria-label="כובע הפסטיבל — רכישה">
         <div class="merch-img">
-          <img src="../Graphig assets/merch/merch-cap.jpg" alt="כובע מצחייה של פסטיבל ג׳אז ים סוף" width="600" height="600" loading="lazy">
+          <img src="./assets/merch/merch-cap.jpg" alt="כובע מצחייה של פסטיבל ג׳אז ים סוף" width="600" height="600" loading="lazy">
         </div>
         <div class="merch-body">
           <div class="merch-name">כובע מצחייה רקום</div>
@@ -3086,7 +3086,7 @@
       <!-- בקבוק מים -->
       <a class="merch-card" href="./merch.html" aria-label="בקבוק מים של הפסטיבל — רכישה">
         <div class="merch-img">
-          <img src="../Graphig assets/merch/merch-bottle.jpg" alt="בקבוק מים תרמי של פסטיבל ג׳אז ים סוף" width="600" height="600" loading="lazy">
+          <img src="./assets/merch/merch-bottle.jpg" alt="בקבוק מים תרמי של פסטיבל ג׳אז ים סוף" width="600" height="600" loading="lazy">
         </div>
         <div class="merch-body">
           <div class="merch-name">בקבוק מים תרמי</div>
@@ -3097,7 +3097,7 @@
       <!-- חולצה -->
       <a class="merch-card" href="./merch.html" aria-label="חולצת הפסטיבל — רכישה">
         <div class="merch-img">
-          <img src="../Graphig assets/merch/merch-shirt.jpg" alt="חולצת פסטיבל ג׳אז ים סוף עם הדפס סקסופון" width="600" height="600" loading="lazy">
+          <img src="./assets/merch/merch-shirt.jpg" alt="חולצת פסטיבל ג׳אז ים סוף עם הדפס סקסופון" width="600" height="600" loading="lazy">
         </div>
         <div class="merch-body">
           <div class="merch-name">חולצת פסטיבל מודפסת</div>
@@ -3108,7 +3108,7 @@
       <!-- שקית בד — מובייל בלבד -->
       <a class="merch-card merch-card-mobile-only" href="./merch.html" aria-label="שקית בד של הפסטיבל — רכישה">
         <div class="merch-img">
-          <img src="../Graphig assets/merch/merch-tote.jpg" alt="שקית בד של פסטיבל ג׳אז ים סוף" width="600" height="600" loading="lazy">
+          <img src="./assets/merch/merch-tote.jpg" alt="שקית בד של פסטיבל ג׳אז ים סוף" width="600" height="600" loading="lazy">
         </div>
         <div class="merch-body">
           <div class="merch-name">שקית בד לפסטיבל</div>
@@ -3119,7 +3119,7 @@
       <!-- פוסטר — מובייל בלבד -->
       <a class="merch-card merch-card-mobile-only" href="./merch.html" aria-label="פוסטר הפסטיבל — רכישה">
         <div class="merch-img">
-          <img src="../Graphig assets/merch/merch-poster.jpg" alt="פוסטר אמנותי של פסטיבל ג׳אז ים סוף" width="600" height="600" loading="lazy">
+          <img src="./assets/merch/merch-poster.jpg" alt="פוסטר אמנותי של פסטיבל ג׳אז ים סוף" width="600" height="600" loading="lazy">
         </div>
         <div class="merch-body">
           <div class="merch-name">פוסטר רשמי — מהדורת 2026</div>
@@ -3130,7 +3130,7 @@
       <!-- קפוצ'ון — מובייל בלבד -->
       <a class="merch-card merch-card-mobile-only" href="./merch.html" aria-label="קפוצ'ון הפסטיבל — רכישה">
         <div class="merch-img">
-          <img src="../Graphig assets/merch/merch-hoodie.jpg" alt="קפוצ'ון של פסטיבל ג׳אז ים סוף" width="600" height="600" loading="lazy">
+          <img src="./assets/merch/merch-hoodie.jpg" alt="קפוצ'ון של פסטיבל ג׳אז ים סוף" width="600" height="600" loading="lazy">
         </div>
         <div class="merch-body">
           <div class="merch-name">קפוצ'ון הפסטיבל</div>
@@ -4702,6 +4702,8 @@ document.getElementById('panelGenre').textContent  = data.genre  || '';
   <style id="winter-theme-home">
     /* winter hero lockup (client artwork) is wide ~3:1 instead of the 1.34:1 "40" mark */
     .hero-main-logo { width: min(820px, 62vw, 150vh); }
+    /* no "scroll down" cue in the hero (Milka, 23.12) */
+    .hero-scroll-cue { display: none !important; }
     /* corner date tag removed — the date sits in the lockup; logo moves up */
     .hero-main-content { top: 33%; }
     @media (max-width: 768px) {
