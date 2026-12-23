@@ -3,3 +3,4 @@
 *-old-backup.*
 _source/
 _tools/preview-*.png
+__pycache__/

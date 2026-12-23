@@ -38,7 +38,7 @@ HORIZON = 1037            # same horizon height as the summer video (72%)
 K = 1.25                  # px per page unit for silhouettes (uniform)
 SX = W / 1080.0           # horizontal stretch for the smooth hill shapes
 BASE = 1610.0             # page y of the poster's ground line
-FPS, SECONDS = 24, 5
+FPS, SECONDS = 24, 10
 
 
 def rgb(c):
@@ -104,9 +104,10 @@ def build_lockup(src):
     sp.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_REMOVE,
                         graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED)
     doc = pymupdf.open()
-    page = doc.new_page(width=x1 - x0, height=y1 - y0)
-    for r in (word, block):
-        page.show_pdf_page(pymupdf.Rect(r.x0 - x0, r.y0 - y0, r.x1 - x0, r.y1 - y0), src, 0, clip=r)
+    GAP = 34   # extra space between wordmark and date block (Milka, 23.12)
+    page = doc.new_page(width=x1 - x0, height=y1 - y0 + GAP)
+    for r, dy in ((word, 0), (block, GAP)):
+        page.show_pdf_page(pymupdf.Rect(r.x0 - x0, r.y0 - y0 + dy, r.x1 - x0, r.y1 - y0 + dy), src, 0, clip=r)
     svg = page.get_svg_image(text_as_path=True)
     # drop the violet artboard background (the only #4d0cfe fill that is a plain rectangle)
     svg, n = re.subn(r'<path[^>]*?d="M\s*-?[\d.]+\s+-?[\d.]+\s+H\s*-?[\d.]+\s+V\s*-?[\d.]+\s+H\s*-?[\d.]+\s+Z\s*"[^>]*fill="#4d0cfe"[^>]*/>', "", svg)
@@ -114,7 +115,7 @@ def build_lockup(src):
         svg, n = re.subn(r'<path(?=[^>]*fill="#4d0cfe")(?=[^>]*d="M[^"]{0,120}Z")[^>]*/>', "", svg)
     print(f"  lockup: removed {n} background path(s)")
     open(os.path.join(OUT, "hero-lockup.svg"), "w").write(svg)
-    return (x1 - x0, y1 - y0)
+    return (x1 - x0, y1 - y0 + GAP)
 
 
 def glyph_path(text, size, weight=700):
@@ -238,9 +239,10 @@ def build_layers(src_page):
     for k in ("plane", "palmsL", "hotels", "wheel", "lighthouse", "palmsR"):
         sprites[k] = sprite(groups[k])
     birds = [sprite([p]) for p in groups["birds"]]
+    plane_big = sprite(groups["plane"], K * 1.8)   # flies across the sky, a bit larger to read
     moon_s = sprite(moon)
     return dict(top=top, red=red_l, peach=peach_l, pink=pink_l, ground=ground_l,
-                sprites=sprites, birds=birds, moon=moon_s)
+                sprites=sprites, birds=birds, moon=moon_s, plane_big=plane_big)
 
 
 def place_x(r):
@@ -255,112 +257,256 @@ def place_y(r):
 
 # ───────────────────────────────────────────────────────────────────────────
 # 3. Frame compositor
+#    Everything that moves is periodic in the loop length (integer cycles), so the
+#    video loops seamlessly: birds, moon halo, palms in the wind, the ferris wheel,
+#    the plane crossing, and the sea (wavelets + moon path).
 # ───────────────────────────────────────────────────────────────────────────
+WATER_BOT = PLUM                      # poster footer band: violet → plum
+WAVE_LIGHT = (0x7A, 0x52, 0xFF)       # wavelet highlight (violet, lifted)
+WAVE_DARK = (0x35, 0x12, 0xA8)        # wavelet trough
+MOON_PATH = (0xFF, 0xF1, 0xFA)        # moonlight on the water (lilac-white)
+
+
 def make_water():
-    """Violet water under the horizon, darkening toward the bottom (as the poster's footer band)."""
+    """As the poster's footer band: flat violet under the horizon, then easing to plum."""
     h = H - HORIZON
     t = np.linspace(0, 1, h)[:, None]
-    top, bot = np.array(VIOLET, np.float32), np.array((0x3E, 0x16, 0xB8), np.float32)
-    col = (top * (1 - t ** 1.4) + bot * t ** 1.4).astype(np.uint8)
+    k = np.clip((t - 0.12) / 0.88, 0, 1) ** 1.25
+    top, bot = np.array(VIOLET, np.float32), np.array(WATER_BOT, np.float32)
+    col = (top * (1 - k) + bot * k).astype(np.uint8)
     arr = np.repeat(col[:, None, :], W, axis=1).reshape(h, W, 3)
     return Image.fromarray(arr, "RGB").convert("RGBA")
 
 
-def glow_sprite(radius):
-    """Soft moon halo (screen-blended in the poster): white core fading out."""
+def glow_sprite(radius, power=2.2, color=(255, 255, 255)):
     size = radius * 2
     y, x = np.mgrid[0:size, 0:size]
     d = np.sqrt((x - radius) ** 2 + (y - radius) ** 2) / radius
-    a = np.clip(1 - d, 0, 1) ** 2.2
+    a = np.clip(1 - d, 0, 1) ** power
     img = np.zeros((size, size, 4), np.uint8)
-    img[..., :3] = 255
+    img[..., :3] = color
     img[..., 3] = (a * 255).astype(np.uint8)
     return Image.fromarray(img, "RGBA")
 
 
+def sway(img, t, amp, phase, pad):
+    """Bend a palm sprite in the wind: the crown moves most, the trunk base stays put
+    (row shift ∝ height²), plus a faster flutter in the fronds. Bilinear, sub-pixel."""
+    a = np.asarray(img).astype(np.float32)
+    h, w = a.shape[:2]
+    a = np.pad(a, ((0, 0), (pad, pad), (0, 0)))
+    W2 = w + 2 * pad
+    y = np.arange(h, dtype=np.float32)
+    f = ((h - 1 - y) / (h - 1)) ** 2.2
+    tau = 2 * math.pi
+    s = (amp * f * math.sin(tau * 2 * t + phase)
+         + amp * 0.28 * f ** 3 * math.sin(tau * 7 * t + phase * 1.7))
+    X = np.arange(W2, dtype=np.float32)[None, :] - s[:, None]
+    i0 = np.floor(X).astype(np.int32)
+    fr = (X - i0)[..., None]
+    i0c = np.clip(i0, 0, W2 - 1)
+    i1c = np.clip(i0 + 1, 0, W2 - 1)
+    rows = np.arange(h)[:, None]
+    out = a[rows, i0c] * (1 - fr) + a[rows, i1c] * fr
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
+
+
+class Wheel:
+    """The ferris wheel, rebuilt so only the rotor turns. Geometry measured on the
+    client's drawing (page units, from the hub): rim r=30.6, inner ring 18.1,
+    hub ring 8.5, 24 spokes + 24 gondolas that hang upright; A-frame legs and
+    the booths/base stay still (taken from the original artwork)."""
+    N = 24
+    SS = 4  # supersampling
+
+    def __init__(self, sprite_img, rect):
+        self.rect = rect
+        self.hub = (rect.x0 + 1 + 34.6, rect.y0 + 1 + 30.9)    # page units
+        self.w, self.h = sprite_img.size
+        self.px = K                                            # sprite px per unit
+        hx, hy = (self.hub[0] - rect.x0) * K, (self.hub[1] - rect.y0) * K
+        self.hc = (hx, hy)
+        # static: original pixels outside the turning disk (base, booths, leg feet)
+        a = np.array(sprite_img)
+        yy, xx = np.mgrid[0:self.h, 0:self.w]
+        d = np.sqrt((xx - hx) ** 2 + (yy - hy) ** 2) / K
+        keep = (d > 34.8) | ((yy - hy) / K > 33.0)
+        a[..., 3] = np.where(keep, a[..., 3], 0)
+        self.static = Image.fromarray(a, "RGBA")
+        self.legs = self._legs()
+
+    def _u(self, x, y):
+        s = self.px * self.SS
+        return (self.hc[0] * self.SS + x * s, self.hc[1] * self.SS + y * s)
+
+    def _legs(self):
+        im = Image.new("RGBA", (self.w * self.SS, self.h * self.SS), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        s = self.px * self.SS
+        for fx, fy, wd in ((-23.6, 40.4, 1.7), (23.4, 40.4, 1.7), (-17.0, 39.6, 1.1), (16.4, 39.6, 1.1)):
+            d.line([self._u(0, 0), self._u(fx, fy)], fill=PLUM + (255,), width=max(1, round(wd * s)))
+        d.line([self._u(-11.3, 19.0), self._u(11.0, 19.0)], fill=PLUM + (255,), width=max(1, round(0.35 * s)))
+        r = 2.7 * s
+        c = self._u(0, 0)
+        d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=PLUM + (255,))
+        return im.resize((self.w, self.h), Image.LANCZOS)
+
+    def frame(self, angle):
+        im = Image.new("RGBA", (self.w * self.SS, self.h * self.SS), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        s = self.px * self.SS
+        c = self._u(0, 0)
+        col = PLUM + (255,)
+
+        def ring(r, wd):
+            R = r * s
+            d.ellipse([c[0] - R, c[1] - R, c[0] + R, c[1] + R], outline=col, width=max(1, round(wd * s)))
+        ring(30.6, 0.85)
+        ring(18.1, 0.4)
+        ring(8.5, 0.25)
+        for i in range(self.N):
+            a = angle + i * 2 * math.pi / self.N
+            ca, sa = math.cos(a), math.sin(a)
+            d.line([self._u(2.0 * ca, 2.0 * sa), self._u(30.4 * ca, 30.4 * sa)], fill=col, width=max(1, round(0.4 * s)))
+            # hub ticks
+            d.line([self._u(6.0 * ca, 6.0 * sa), self._u(8.5 * ca, 8.5 * sa)], fill=col, width=max(1, round(0.3 * s)))
+        for i in range(self.N):
+            a = angle + (i + 0.5) * 2 * math.pi / self.N
+            px, py = 30.6 * math.cos(a), 30.6 * math.sin(a)
+            x0, y0 = self._u(px - 1.75, py - 1.6)
+            x1, y1 = self._u(px + 1.75, py + 2.2)
+            d.rounded_rectangle([x0, y0, x1, y1], radius=0.5 * s, outline=col, width=max(1, round(0.38 * s)))
+            d.rectangle([x0, (y0 + y1) / 2 + 0.2 * s, x1, y1], fill=col)
+        rot = im.resize((self.w, self.h), Image.LANCZOS)
+        rot.alpha_composite(self.legs)
+        rot.alpha_composite(self.static)
+        return rot
+
+
 class Scene:
-    def __init__(self, L):
+    def __init__(self, L, seconds):
         self.L = L
+        self.seconds = seconds
         self.water = make_water()
         mi, mr = L["moon"]
         self.moon_img, self.moon_r = mi, mr
-        self.moon_x = place_x(mr)
-        self.moon_y = place_y(mr)
+        self.moon_x, self.moon_y = place_x(mr), place_y(mr)
         self.moon_c = (self.moon_x + mi.width / 2, self.moon_y + mi.height / 2)
         self.moon_rad = mi.width / 2
         self.glow = glow_sprite(int(self.moon_rad * 1.9))
-        # static back layers: sky + hills + silhouettes (birds / glow / water animate)
-        back = Image.new("RGBA", (W, H), VIOLET + (255,))
-        self.sky_only = back.copy()
-        fg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        self.sky = Image.new("RGBA", (W, H), VIOLET + (255,))
+        hills = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         for k in ("red", "peach", "pink"):
-            fg.alpha_composite(L[k], (0, L["top"]))
-        for k in ("plane", "palmsL", "hotels", "wheel", "lighthouse", "palmsR"):
+            hills.alpha_composite(L[k], (0, L["top"]))
+        self.hills = hills
+        static = Image.new("RGBA", (W, H), (0, 0, 0, 0))     # silhouettes that don't move
+        for k in ("hotels", "lighthouse"):
             img, r = L["sprites"][k]
-            fg.alpha_composite(img, (place_x(r), place_y(r)))
-        fg.alpha_composite(L["ground"], (0, L["top"]))
-        self.fg = fg
-        # birds keep their position relative to the moon (uniform scale)
+            static.alpha_composite(img, (place_x(r), place_y(r)))
+        static.alpha_composite(L["ground"], (0, L["top"]))
+        self.static = static
+        self.palms = []
+        for k, ph in (("palmsL", 0.0), ("palmsR", 0.9)):
+            img, r = L["sprites"][k]
+            self.palms.append((img, place_x(r), place_y(r), ph))
+        wimg, wr = L["sprites"]["wheel"]
+        self.wheel = Wheel(wimg, wr)
+        self.wheel_xy = (place_x(wr), place_y(wr))
+        self.plane, _ = L["plane_big"]
+        # birds keep their position relative to the moon
         self.birds = []
         mcx, mcy = (mr.x0 + mr.x1) / 2, (mr.y0 + mr.y1) / 2
         for i, (img, r) in enumerate(L["birds"]):
             bx = self.moon_c[0] + ((r.x0 + r.x1) / 2 - mcx) * K
             by = self.moon_c[1] + ((r.y0 + r.y1) / 2 - mcy) * K
             self.birds.append((img, bx, by, (i * 0.137) % 1.0))
-        rng = np.random.default_rng(7)
-        # reflection dashes under the moon
-        self.dashes = []
-        y = HORIZON + 22
-        i = 0
-        while y < H - 30:
-            depth = (y - HORIZON) / (H - HORIZON)
-            w = self.moon_rad * (1.5 - 0.6 * depth) * rng.uniform(0.45, 1.0)
-            self.dashes.append((y, w, rng.uniform(0, 1), 5 + 9 * depth))
-            y += 18 + 34 * depth
-            i += 1
-        # long faint wave lines drifting sideways
-        self.waves = [(HORIZON + 60 + j * 70 + rng.uniform(-15, 15), rng.uniform(0, 1), rng.uniform(0.25, 0.6))
-                      for j in range(6)]
+        self._make_waves()
+
+    def _make_waves(self):
+        rng = np.random.default_rng(11)
+        span = H - HORIZON - 16
+        waves = []
+        for _ in range(150):           # wavelets across the whole sea, denser toward the horizon
+            d = rng.uniform(0, 1) ** 1.5
+            waves.append(dict(d=d, x=rng.uniform(-100, W + 100), y=HORIZON + 14 + span * d,
+                              L=(26 + 230 * d) * rng.uniform(0.45, 1.0), th=1.5 + 5.5 * d,
+                              amp=10 + 46 * d, k=int(rng.integers(1, 3)), ph=rng.uniform(0, 1),
+                              fk=int(rng.integers(1, 4)), fph=rng.uniform(0, 1), moon=False))
+        mx = self.moon_c[0]
+        for _ in range(70):            # the moon path: more, brighter wavelets under the moon
+            d = rng.uniform(0, 1) ** 1.2
+            spread = self.moon_rad * (0.55 + 1.4 * d)
+            waves.append(dict(d=d, x=mx + rng.normal(0, 0.55) * spread, y=HORIZON + 12 + span * d,
+                              L=(30 + 120 * d) * rng.uniform(0.5, 1.0), th=1.5 + 5 * d,
+                              amp=4 + 14 * d, k=int(rng.integers(1, 3)), ph=rng.uniform(0, 1),
+                              fk=int(rng.integers(2, 5)), fph=rng.uniform(0, 1), moon=True))
+        self.waves = sorted(waves, key=lambda w: w["y"])
+        self.water_glow = glow_sprite(int(self.moon_rad * 2.6), power=1.6, color=(0xC9, 0xB0, 0xFF))
+
+    def _sea(self, img, t):
+        tau = 2 * math.pi
+        img.alpha_composite(self.water, (0, HORIZON))
+        # soft light pool under the moon, breathing with the halo
+        g = self.water_glow
+        gw, gh = g.width, int(g.height * 1.35)
+        gg = np.array(g.resize((gw, gh), Image.BILINEAR))
+        gg[..., 3] = (gg[..., 3] * (0.30 + 0.06 * math.sin(tau * 2 * t))).astype(np.uint8)
+        img.alpha_composite(Image.fromarray(gg), (int(self.moon_c[0] - gw / 2), HORIZON - gh // 5))
+        over = Image.new("RGBA", (W, H - HORIZON + 20), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(over)
+        mx = self.moon_c[0]
+        for w in self.waves:
+            x = w["x"] + w["amp"] * math.sin(tau * (w["k"] * t + w["ph"]))
+            life = math.sin(math.pi * ((w["fk"] * t + w["fph"]) % 1.0))     # fades in and out
+            ln = w["L"] * (0.65 + 0.35 * life)
+            y = w["y"] - HORIZON
+            # how much this wavelet catches the moonlight
+            ref = math.exp(-(((x - mx) / (self.moon_rad * (0.7 + 1.6 * w["d"]))) ** 2))
+            if w["moon"]:
+                ref = max(ref, 0.65)
+            c = tuple(int(WAVE_LIGHT[i] * (1 - ref) + MOON_PATH[i] * ref) for i in range(3))
+            a_hi = int((70 + 150 * ref) * life * (0.55 + 0.45 * w["d"]))
+            a_lo = int(90 * life * (0.4 + 0.6 * w["d"]) * (1 - 0.6 * ref))
+            th = w["th"]
+            # trough under the crest gives the wavelet some body
+            dr.rounded_rectangle([x - ln / 2, y + th * 0.6, x + ln / 2, y + th * 1.7], th / 2,
+                                 fill=WAVE_DARK + (a_lo,))
+            dr.rounded_rectangle([x - ln / 2, y, x + ln / 2, y + th], th / 2, fill=c + (a_hi,))
+        over = over.filter(ImageFilter.GaussianBlur(0.8))
+        img.alpha_composite(over, (0, HORIZON))
 
     def frame(self, t):
-        two_pi = 2 * math.pi
-        img = self.sky_only.copy()
-        # halo breathes
-        g = 1 + 0.05 * math.sin(two_pi * t)
-        gs = int(self.glow.width * g)
-        glow = self.glow.resize((gs, gs), Image.BILINEAR)
-        a = np.array(glow)
-        a[..., 3] = (a[..., 3] * (0.72 + 0.12 * math.sin(two_pi * t))).astype(np.uint8)
+        tau = 2 * math.pi
+        img = self.sky.copy()
+        # moon + breathing halo
+        gm = 1 + 0.05 * math.sin(tau * 2 * t)
+        gs = int(self.glow.width * gm)
+        a = np.array(self.glow.resize((gs, gs), Image.BILINEAR))
+        a[..., 3] = (a[..., 3] * (0.72 + 0.12 * math.sin(tau * 2 * t))).astype(np.uint8)
         img.alpha_composite(Image.fromarray(a), (int(self.moon_c[0] - gs / 2), int(self.moon_c[1] - gs / 2)))
         img.alpha_composite(self.moon_img, (self.moon_x, self.moon_y))
-        # hills + silhouettes in front of the moon
-        img.alpha_composite(self.fg)
-        # birds: drift on a small loop around their spot + wing flap (3 beats per loop)
+        img.alpha_composite(self.hills)
+        # plane: crosses left → right, climbing gently, in 85% of the loop (off-screen the rest)
+        u = t / 0.85
+        if u < 1:
+            pw, ph = self.plane.size
+            x = -pw - 40 + (W + 2 * pw + 80) * u
+            y = 905 - 330 * u + 6 * math.sin(tau * 3 * t)
+            img.alpha_composite(self.plane, (int(x), int(y)))
+        img.alpha_composite(self.static)
+        wi = self.wheel.frame(-tau * t * (4 / Wheel.N))   # 4 gondola-steps per loop → seamless
+        img.alpha_composite(wi, self.wheel_xy)
+        for pimg, px, py, ph in self.palms:
+            pad = 16
+            img.alpha_composite(sway(pimg, t, 11.0, ph, pad), (px - pad, py))
         for bimg, bx, by, ph in self.birds:
-            dx = 10 * math.sin(two_pi * (t + ph))
-            dy = 6 * math.cos(two_pi * (t + ph))
-            flap = 0.55 + 0.45 * abs(math.cos(two_pi * (3 * t + ph)))
+            dx = 12 * math.sin(tau * (2 * t + ph))
+            dy = 7 * math.cos(tau * (2 * t + ph))
+            flap = 0.55 + 0.45 * abs(math.cos(tau * (8 * t + ph)))
             bh = max(2, round(bimg.height * flap))
             b = bimg.resize((bimg.width, bh), Image.BILINEAR)
             img.alpha_composite(b, (round(bx - b.width / 2 + dx), round(by - bh / 2 + dy)))
-        # water
-        img.alpha_composite(self.water, (0, HORIZON))
-        over = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # translucent strokes: draw on a layer, then blend
-        d = ImageDraw.Draw(over)
-        for (y, ph, alpha) in self.waves:
-            off = (t + ph) % 1.0
-            for k in range(-1, 3):
-                x0 = (k + off) * W * 0.5 - W * 0.25
-                d.rounded_rectangle([x0, y, x0 + W * 0.22, y + 4], 2, fill=LILAC + (int(70 * alpha),))
-        cx = self.moon_c[0]
-        for (y, w, ph, hgt) in self.dashes:
-            s = 0.5 + 0.5 * math.sin(two_pi * (t + ph))
-            ww = w * (0.75 + 0.35 * s)
-            sh = 14 * math.sin(two_pi * (t + ph * 1.7))
-            d.rounded_rectangle([cx - ww + sh, y, cx + ww + sh, y + hgt], hgt / 2,
-                                fill=(255, 246, 252, int(70 + 120 * s)))
-        img.alpha_composite(over)
-        # ground line on top of the water edge
+        self._sea(img, t)
         ImageDraw.Draw(img).rectangle([0, HORIZON - 2, W, HORIZON + 8], fill=PLUM + (255,))
         return img.convert("RGB")
 
@@ -389,7 +535,7 @@ def main():
     src = pymupdf.open(sys.argv[1])
     print("lockup + date tag")
     print("  lockup size:", build_lockup(src))
-    build_date_tag()
+    # (corner date tag removed 23.12 — the date lives in the lockup)
 
     print("recolours")
     recolor_png(os.path.join(SUMMER, "State=Horizontal.png"), os.path.join(OUT, "footer-logo.png"), PLUM)
@@ -398,7 +544,7 @@ def main():
     recolor_svg(os.path.join(SUMMER, "icons", "outline-calendar.svg"), os.path.join(OUT, "icons", "outline-calendar.svg"), {"#483F3B": "#422580"})
 
     print("scene")
-    scene = Scene(build_layers(src[0]))
+    scene = Scene(build_layers(src[0]), SECONDS)
     f0 = scene.frame(0.0)
     f0.resize((1920, 1080), Image.LANCZOS).save(os.path.join(OUT, "hero-poster.jpg"), quality=88, optimize=True, progressive=True)
     # lineup header: same scene, 2.32:1 crop keeping hills + some water (like the summer banner)
