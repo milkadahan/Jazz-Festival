@@ -449,7 +449,7 @@ class Scene:
             sx = self.moon_c[0] + ((r.x0 + r.x1) / 2 - mcx) * K + rng.normal(0, 18)
             sy = self.moon_c[1] + ((r.y0 + r.y1) / 2 - mcy) * K + rng.normal(0, 12)
             ang = math.radians(rng.uniform(-168, -40))      # mostly up-and-left, some up-right
-            dist = rng.uniform(650, 1500)
+            dist = rng.uniform(450, 1000)
             self.birds.append(dict(img=img, sx=sx, sy=sy, ang=ang, dist=dist,
                                    off=i / 26.0, ph=rng.uniform(0, 1), curl=rng.uniform(-0.25, 0.25)))
         self._make_waves()
@@ -526,17 +526,19 @@ class Scene:
         tail = (x - math.cos(hr) * pw * 0.42, y - math.sin(hr) * pw * 0.42)
         over = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(over)
-        # contrail: a thin lilac line trailing behind, fading out
-        n = 40
+        # contrail: soft vapour puffs that widen, drift and fade out behind the tail
+        n = 26
         for i in range(n):
-            v0, v1 = max(u - 0.012 * (i + 1), 0), max(u - 0.012 * i, 0)
-            if v1 <= 0:
+            v = u - 0.006 * (i + 1)
+            if v <= 0:
                 break
-            p0, p1 = pos(v0), pos(v1)
-            a = int(70 * (1 - i / n) ** 1.6)
-            d.line([(p0[0] - (x - tail[0]), p0[1] - (y - tail[1])),
-                    (p1[0] - (x - tail[0]), p1[1] - (y - tail[1]))], fill=LILAC + (a,), width=3)
-        img.alpha_composite(over.filter(ImageFilter.GaussianBlur(1.2)))
+            px, py = pos(v)
+            f = i / n
+            r = 2.0 + 9.0 * f
+            a = int(80 * (1 - f) ** 2.2)
+            cx, cy = px - (x - tail[0]), py - (y - tail[1]) + 5 * f
+            d.ellipse([cx - r, cy - r * 0.6, cx + r, cy + r * 0.6], fill=LILAC + (a,))
+        img.alpha_composite(over.filter(ImageFilter.GaussianBlur(5)))
         img.alpha_composite(pl, (int(x - pl.width / 2), int(y - pl.height / 2)))
         if (t * 10) % 1.0 < 0.18:                                     # strobe light, 1 Hz
             ImageDraw.Draw(img).ellipse([x - 2.5, y - 1.5, x + 2.5, y + 3.5], fill=(255, 255, 255, 255))
@@ -544,14 +546,14 @@ class Scene:
     def _birds(self, img, t):
         tau = 2 * math.pi
         for b in self.birds:
-            p = (2 * t + b["off"]) % 1.0
+            p = (t + b["off"]) % 1.0
             e = p ** 1.15
             a = b["ang"] + b["curl"] * e
-            x = b["sx"] + b["dist"] * e * math.cos(a) + 8 * math.sin(tau * (4 * t + b["ph"]))
-            y = b["sy"] + b["dist"] * e * math.sin(a) - 120 * e
+            x = b["sx"] + b["dist"] * e * math.cos(a) + 6 * math.sin(tau * (2 * t + b["ph"]))
+            y = b["sy"] + b["dist"] * e * math.sin(a) - 80 * e
             alpha = min(1.0, p / 0.08) * min(1.0, (1 - p) / 0.25)
             scale = 0.6 + 0.9 * e                                      # sprite is 2× — 1.2×…3× poster size
-            flap = 0.5 + 0.5 * abs(math.cos(tau * (10 * t + b["ph"])))
+            flap = 0.5 + 0.5 * abs(math.cos(tau * (7 * t + b["ph"])))
             im = b["img"]
             bw = max(2, round(im.width * scale))
             bh = max(2, round(im.height * scale * flap))

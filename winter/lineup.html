@@ -3620,6 +3620,9 @@
     .show-panel-ticket-btn, .show-panel-ticket-btn:hover, .show-card-tickets-link, .show-drawer-cta,
     .vinyl-banner-badge, .vinyl-banner-buy, .show-perf-ticket-btn, .faq-cta-btn-primary { color: #422580; }
     /* ticker: electric violet bar with peach label, as the poster */
+    /* no visible scrollbar anywhere — pages still scroll normally (Milka, 23.12) */
+    * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+    ::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
     .ticker-bar { background: #4D0CFE; }
     .ticker-label { color: #FEAA6B; }
     /* footer legal links: summer used --teal (now red) — unreadable on plum */
