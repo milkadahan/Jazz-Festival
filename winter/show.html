@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הופעה · Red Sea Jazz Festival 2026</title>
+  <meta name="description" content="פרטי הופעה · פסטיבל ג׳אז ים סוף 2026" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="../Graphig assets/og-image.jpg" />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:site_name" content="Red Sea Jazz Festival" />
+  <meta name="theme-color" content="#4D0CFE" />
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@100;300;400;500;700;900&family=Noto+Sans+Hebrew:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Google Sans (self-hosted, per-script via unicode-range: Hebrew + Latin/numbers) ─── */
+    @font-face {
+      font-family: 'Google Sans';
+      src: url('../Graphig assets/fonts/GoogleSansHebrew-Variable.woff2') format('woff2-variations');
+      font-weight: 400 700;
+      font-style: normal;
+      unicode-range: U+0590-05FF, U+FB1D-FB4F;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Google Sans';
+      src: url('../Graphig assets/fonts/GoogleSansHebrew-Italic-Variable.woff2') format('woff2-variations');
+      font-weight: 400 700;
+      font-style: italic;
+      unicode-range: U+0590-05FF, U+FB1D-FB4F;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Google Sans';
+      src: url('../Graphig assets/fonts/GoogleSansLatin-Variable.woff2') format('woff2-variations');
+      font-weight: 400 700;
+      font-style: normal;
+      unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2011, U+2013-2015, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+2044, U+20AA, U+20AC, U+2190, U+2192, U+21C4, U+2212, U+2248, U+25CF, U+2713;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Google Sans';
+      src: url('../Graphig assets/fonts/GoogleSansLatin-Italic-Variable.woff2') format('woff2-variations');
+      font-weight: 400 700;
+      font-style: italic;
+      unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2011, U+2013-2015, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+2044, U+20AA, U+20AC, U+2190, U+2192, U+21C4, U+2212, U+2248, U+25CF, U+2713;
+      font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F9F1FA; --bg2: #F3E3F2;
+      --orange: #4D0CFE; --primary: #4D0CFE; --yellow: #FEAA6B; --red: #4D0CFE; --teal: #ED1C24;
+      --text: #422580; --text-rgb: 66,37,128; --muted: #422580; --yellow-text: #9A4B14; --teal-text: #B8141B; --orange-text: #3F0AD6; --orange-btn: #4D0CFE; --card-bg: #FFFCFE;
+      --border: rgba(66,37,128,0.12); --border-strong: rgba(66,37,128,0.22);
+      --btn-gradient: linear-gradient(135deg, #E873AE, #4D0CFE, #FEAA6B);
+      --shadow: rgba(66,37,128,0.10);
+      --on-accent: #FFFCFE; --font: 'Google Sans', 'Hepta Slab', 'Noto Sans Hebrew', serif;
+      --ticker-h: 36px; --nav-h: 100px;
+    }
+    html { scroll-behavior: smooth; direction: rtl; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); overflow-x: hidden; -webkit-font-smoothing: antialiased; line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font); cursor: pointer; }
+
+    /* ── TICKER ── */
+    .ticker-bar { position: fixed; top: 0; left: 0; right: 0; height: var(--ticker-h); z-index: 101; background: #422580; display: flex; align-items: center; direction: ltr; overflow: hidden; border-bottom: 1px solid rgba(77,12,254,0.3); }
+    .ticker-label { flex-shrink: 0; padding: 0 1.4rem 0 1rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--orange-text); text-transform: uppercase; border-right: 1px solid rgba(77,12,254,0.35); white-space: nowrap; }
+    .ticker-track-wrap { flex: 1; overflow: hidden; }
+    .ticker-track { display: flex; direction: ltr; animation: ticker-scroll 28s linear infinite; will-change: transform; width: max-content; }
+    .ticker-item { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: #F7DCF0; padding: 0 2.5rem; white-space: nowrap; }
+    .ticker-item::before { content: '♪'; color: var(--orange); font-size: 0.65rem; }
+    @keyframes ticker-scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-25%)} }
+
+    /* ── NAV ── */
+    nav { position: fixed; top: var(--ticker-h); width: 100%; z-index: 100; display: flex; align-items: center; height: 100px; background: rgba(249,241,250,0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); transition: background 0.35s, height 0.35s; overflow: hidden; }
+    nav.scrolled { height: 64px; background: rgba(249,241,250,0.97); box-shadow: 0 2px 16px var(--shadow); }
+    :root:has(nav.scrolled) { --nav-h: 64px; }
+    .nav-logo-tab { flex-shrink: 0; padding: 0.6rem 1.4rem; display: flex; align-items: center; cursor: pointer; text-decoration: none; transition: opacity 0.2s, padding 0.35s; }
+    .nav-logo-tab:hover { opacity: 0.75; }
+    nav.scrolled .nav-logo-tab { padding: 0.25rem 1.4rem; }
+    .nav-logo-img { height: 80px; width: auto; display: block; transition: height 0.35s; }
+    nav.scrolled .nav-logo-img { height: 44px; }
+    .nav-inner { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; font-size: 0.88rem; font-weight: 500; }
+    .nav-links a { position: relative; padding-bottom: 3px; transition: color 0.25s; color: rgba(var(--text-rgb),0.78); }
+    .nav-links a::after { content: ''; position: absolute; bottom: 0; inset-inline-end: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--primary), var(--primary)); transition: width 0.3s; }
+    .nav-links a:hover, .nav-links a.active { background: linear-gradient(90deg, var(--primary), var(--primary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a.active { font-weight: 700; }
+    /* ── Nav dropdown: "מידע חשוב" — הקישור היחיד בטול-בר עם תת-תפריט (3 בנים) ── */
+    .nav-drop { position: relative; }
+    .nav-drop-toggle {
+      display: flex; align-items: center; gap: 0.35rem;
+      background: none; border: none; padding: 0 0 3px; margin: 0;
+      font: inherit; font-size: inherit; font-weight: 500;
+      color: rgba(var(--text-rgb),0.78); cursor: pointer; position: relative;
+    }
+    .nav-drop-toggle::after {
+      content: ''; position: absolute; bottom: 0; inset-inline-end: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--primary));
+      transition: width 0.3s;
+    }
+    .nav-drop-toggle:hover, .nav-drop-toggle.open {
+      background: linear-gradient(90deg, var(--primary), var(--primary));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .nav-drop-toggle:hover::after, .nav-drop-toggle.open::after { width: 100%; }
+    .nav-drop-toggle:hover .nav-drop-chevron, .nav-drop-toggle.open .nav-drop-chevron { color: var(--orange); }
+    .nav-drop-chevron { transition: transform 0.25s; flex-shrink: 0; }
+    .nav-drop-toggle.open .nav-drop-chevron { transform: rotate(180deg); }
+
+    /* הפאנל מנותק ל-body ב-JS (portal) כדי לא להיחתך ע"י overflow:hidden של ה-nav */
+    .nav-drop-panel {
+      display: none; flex-direction: column;
+      position: fixed; z-index: 150;
+      background: #F9F1FA; border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: 0 14px 34px var(--shadow);
+      padding: 0.55rem; min-width: 215px;
+    }
+    .nav-drop-panel.open { display: flex; }
+    .nav-drop-panel > a {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+      padding: 0.6rem 0.8rem; border-radius: 8px;
+      font-size: 0.87rem; font-weight: 500; color: var(--text);
+      white-space: nowrap; text-align: start;
+      background: none; border: none; width: 100%; cursor: pointer; font-family: inherit;
+    }
+    .nav-drop-panel > a:hover { background: rgba(77,12,254,0.08); color: var(--primary); }
+    .nav-drop-panel > a.active { color: var(--primary); font-weight: 700; }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+    .nav-btn-primary { background: var(--btn-gradient); color: var(--on-accent); border: none; border-radius: 50px; padding: 0.5rem 1.3rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(77,12,254,0.32); transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; display: inline-block; }
+    .nav-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(77,12,254,0.45); }
+    .nav-btn-secondary { background: transparent; color: var(--text); border: 1.5px solid var(--border-strong); border-radius: 50px; padding: 0.48rem 1.2rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: border-color 0.2s, color 0.2s, transform 0.2s; text-decoration: none; display: inline-block; }
+    .nav-btn-secondary:hover { border-color: var(--orange); color: var(--orange-text); transform: translateY(-2px); }
+    .nav-lang-sep { width: 1px; height: 20px; flex-shrink: 0; background: var(--border-strong); margin-inline: 0.3rem; }
+    .nav-btn-lang { background: transparent; color: var(--text); border: 1.5px solid var(--border-strong); border-radius: 50px; padding: 0.45rem 0.9rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.35rem; transition: border-color 0.2s, color 0.2s; font-family: var(--font); }
+    .nav-btn-lang:hover { border-color: var(--orange); color: var(--primary); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; border: none; background: transparent; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+    /* תפריט פתוח: שני הפסים החיצוניים מסתובבים ל-X, האמצעי נעלם */
+    .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    /* מוסתרים כברירת מחדל (דסקטופ); נחשפים/ממוקמים בתוך המדיה קוורי של מובייל למטה */
+    .nav-link-mobile-flat, .nav-mobile-menu-actions { display: none; }
+    /* עטיפת הפאנל שקופה לחלוטין בדסקטופ — לא משפיעה על ה-flex של nav-inner */
+    .mobile-menu-panel { display: contents; }
+    @media (max-width: 900px) {
+      /* טולבר מקופל: גריד 3 עמודות — המבורגר צמוד לשוליים הימניים, הלוגו במרכז,
+         כרטיסים צמוד לשוליים השמאליים. nav-inner/nav-actions הופכים ל-display:contents
+         כדי שהילדים שלהם (hamburger/tickets) ישתתפו ישירות בגריד של ה-nav. */
+      nav { display: grid; grid-template-columns: 1fr auto 1fr; padding-inline: 16px; }
+      .nav-inner { display: contents; padding: 0; }
+      .nav-actions { display: contents; }
+      .nav-links { display: none; }
+      .nav-btn-secondary { display: none; }
+      .nav-logo-tab { grid-column: 2; grid-row: 1; justify-self: center; padding: 0.5rem 1rem; }
+      /* לוגו במצב התחלתי (לא-scrolled) במובייל — מעט גדול יותר מברירת המחדל
+         הישנה (48px), עדיין קטן משמעותית מהדסקטופ (80px). nav.scrolled ממשיך
+         לכווץ ל-44px כרגיל, בלי קשר לגודל הזה. */
+      .nav-logo-img { height: 56px; }
+      .hamburger { display: flex; grid-column: 1; grid-row: 1; justify-self: start; }
+      /* כפתור הכרטיסים של הטולבר הקבוע: יושב בעמודה השלישית (הפנויה
+         כש-hamburger=col1 ו-logo=col2), צמוד לשוליים השמאליים. כשהתפריט
+         נפתח מוחלף ע"י הגרסה שבתוך .nav-mobile-menu-actions (למטה). */
+      .nav-actions > .nav-btn-primary { grid-column: 3; grid-row: 1; justify-self: end; }
+      body.mobile-nav-open .nav-actions > .nav-btn-primary { display: none; }
+      /* כפתור ה-EN של הדסקטופ (בתוך nav-actions) לא מקבל grid-column ייעודי —
+         מסתירים אותו במובייל כדי שלא יישאר "תקוע" כפריט גריד בלי מיקום; הגרסה
+         המובילית שלו עברה ל-.nav-mobile-menu-actions. */
+      .nav-lang-sep, .nav-actions > #langBtn { display: none; }
+      /* "מידע חשוב": בדסקטופ dropdown, במובייל שטוח — 3 קישורים נפרדים
+         באותה שורה אחד-מתחת-לשני כמו שאר קישורי התפריט. */
+      #navInfoDrop { display: none; }
+      .nav-link-mobile-flat { display: block; }
+      /* פאנל התפריט הפתוח: מתחיל בדיוק מתחת ל-nav (שלא זז בין פתוח/סגור —
+         לכן ההמבורגר/X נשאר באותו מיקום). סטריפ העדכונים נשאר fixed במיקומו
+         המקורי (top:0, מעל ה-nav) גם כשהתפריט פתוח — לא זז ולא מתנתק. */
+      .mobile-menu-panel.open {
+        display: flex; flex-direction: column;
+        position: fixed; inset: 0; top: calc(var(--ticker-h) + var(--nav-h));
+        background: rgba(249,241,250,0.98); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        z-index: 99;
+        overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      }
+      .mobile-menu-panel.open .nav-links {
+        display: flex; flex-direction: column;
+        padding: 2rem; gap: 1.5rem; font-size: 1.2rem;
+      }
+      /* פס הגלילה של הפאנל שקוף כברירת מחדל ומופיע רק בזמן גלילה בפועל
+         (מחלקת .scrolling מתווספת/מוסרת ע"י JS) — לא נשאר צבוע כל הזמן. */
+      .mobile-menu-panel.open::-webkit-scrollbar-thumb { background: transparent; transition: background 0.25s; }
+      .mobile-menu-panel.open.scrolling::-webkit-scrollbar-thumb { background: var(--orange); }
+      /* כרטיסים + שפה בזמן שהתפריט פתוח: יושבים ב-nav עצמו (לא ב-.nav-links)
+         כדי לא לרשת את עיצוב .nav-links a — 16px מהשוליים השמאליים (padding-inline
+         של ה-nav), אותה שורה כמו כפתור ה-X. */
+      .nav-mobile-menu-actions {
+        display: none; align-items: center; gap: 0.6rem;
+        grid-column: 3; grid-row: 1; justify-self: end;
+      }
+      body.mobile-nav-open .nav-mobile-menu-actions { display: flex; }
+      /* תפריט פתוח: הלוגו מוסתר, במקומו כרטיסים+שפה (.nav-mobile-menu-actions) */
+      body.mobile-nav-open .nav-logo-tab { display: none; }
+    }
+
+    /* ── HERO ── */
+    .show-hero {
+      position: relative;
+      margin-top: calc(var(--ticker-h) + var(--nav-h));
+      height: clamp(200px, 32vw, 280px);
+      background: linear-gradient(145deg, #21124F, #2B1863);
+      overflow: hidden;
+    }
+    .show-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .show-hero-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 7rem; color: rgba(249,241,250,0.06); pointer-events: none; }
+    .show-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20,10,51,0.2) 0%, transparent 40%, rgba(20,10,51,0.75) 100%); pointer-events: none; }
+    .show-hero-bottom {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 1.5rem 2rem; pointer-events: none; z-index: 1;
+    }
+    .show-artist-name-hero { font-size: clamp(1.5rem, 4.5vw, 2.7rem); font-weight: 900; color: #fff; line-height: 1.2; text-shadow: 0 2px 16px rgba(0,0,0,0.5); }
+    .show-artist-sub-hero { font-size: 0.95rem; color: rgba(255,255,255,0.8); margin-top: 0.35rem; }
+
+    /* ── MAIN CONTENT ── */
+    .show-main { max-width: 760px; margin-inline: auto; padding: 2.5rem 2rem 5rem; }
+    /* כשאין תג/tagline/נגנים לפני התיאור — הקו המפריד שלפני .show-desc
+       הופך ל"ריחוף" בלי שום דבר להפריד ממנו, אז מוסתר לגמרי (ב-JS), והמרחק
+       מהתמונה מצטמצם ל-24px קבועים (במקום padding-top הרגיל של הסקשן). */
+    .show-main.no-lead-content { padding-top: 24px; }
+
+    .show-global-tag { display: inline-flex; align-items: center; background: rgba(77,12,254,0.1); border: 1px solid rgba(77,12,254,0.25); border-radius: 8px; padding: 4px 14px; font-size: 0.85rem; font-weight: 700; color: var(--red); margin-bottom: 1rem; font-family: 'Google Sans', 'Hepta Slab', 'Noto Sans Hebrew', sans-serif; }
+
+    .show-tagline { font-size: 1.05rem; color: var(--text); margin: 0.9rem 0 0; line-height: 1.65; }
+
+    .show-divider { height: 1px; background: var(--border); margin: 1.75rem 0; }
+
+    /* Musicians */
+    .show-section-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; font-weight: 700; margin-bottom: 0.7rem; }
+    .show-musicians { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .show-musician-pill { background: rgba(66,37,128,0.06); border: 1px solid var(--border); border-radius: 6px; padding: 0.28rem 0.7rem; font-size: 0.8rem; color: var(--text); white-space: nowrap; font-family: 'Google Sans', 'Hepta Slab', 'Noto Sans Hebrew', sans-serif; }
+
+    /* Description */
+    .show-desc p { margin-bottom: 1.25rem; font-size: 1rem; color: #3A2475; line-height: 1.9; }
+    .show-desc p:last-child { margin-bottom: 0; }
+    .show-photo-credit { font-size: 0.78rem; color: var(--muted); margin-top: 1rem; font-style: italic; }
+
+    /* ── SHOW PERFORMANCE CARDS (קוביות) ── */
+    .show-cards-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .show-perf-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem 1.25rem calc(1.5rem + 6px);
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .show-perf-card:hover { box-shadow: 0 4px 20px var(--shadow); }
+
+    .show-perf-accent {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 5px;
+    }
+
+    .show-perf-info { flex: 1; min-width: 180px; }
+    .show-perf-stage { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 0.3rem; text-transform: uppercase; }
+    .show-perf-datetime { font-size: 1.05rem; font-weight: 400; color: var(--text); }
+    .show-perf-tag { display: inline-flex; align-items: center; background: rgba(66,37,128,0.07); border-radius: 6px; padding: 3px 10px; font-size: 0.75rem; color: var(--muted); font-weight: 600; margin-top: 0.35rem; font-family: 'Google Sans', 'Hepta Slab', 'Noto Sans Hebrew', sans-serif; }
+    .show-perf-tag.headliner { background: rgba(77,12,254,0.1); color: var(--red); }
+
+    .show-perf-actions { flex-shrink: 0; }
+    .show-perf-ticket-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--btn-gradient); color: #fff;
+      border: none; border-radius: 50px; padding: 0.6rem 1.4rem;
+      font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; font-family: var(--font);
+      box-shadow: 0 3px 12px rgba(77,12,254,0.3);
+      white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .show-perf-ticket-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(77,12,254,0.48); }
+
+    @media (max-width: 620px) {
+      .show-perf-card { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+      .show-perf-actions { width: 100%; }
+      .show-perf-ticket-btn { width: 100%; justify-content: center; padding: 0.7rem; height: 44px; }
+      .show-main { padding: 2rem 1rem 4rem; }
+      .show-hero { height: clamp(175px, 48vw, 240px); }
+      /* יישור התוכן לתחתית ה-hero: שמות אמנים ארוכים/דו-שורתיים בטלפון עשויים
+         להתנגש ויזואלית עם תמונת הרקע כשהם ממורכזים — יישור לתחתית מבטיח
+         שהטקסט תמיד יושב על החלק הכי כהה של השכבה (overlay) ונשאר קריא. */
+      .show-hero-bottom { justify-content: flex-end; padding: 1rem 1rem 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+      /* טלפונים קטנים מאוד (~≤400px): ה-toolbar (לוגו + כפתור כרטיסים + EN + המבורגר)
+       צר מדי לכל האלמנטים במידותיהם הרגילות — הם נדחקים החוצה משמאל וה-nav
+       (overflow:hidden) חותך את ההמבורגר לגמרי. מצמצמים padding/gap/font כדי
+       שהכול יישאר בתוך הרוחב הזמין. */
+    @media (max-width: 400px) {
+      .nav-logo-tab { padding: 0.4rem 0.6rem; }
+      .nav-inner { padding: 0 0.5rem; }
+      .nav-btn-primary { padding: 0.5rem 0.8rem; font-size: 0.78rem; }
+      /* מגדיל את שטח המגע ל-~44×44px בלי לשנות את הפריסה החזותית (padding מתקזז ע"י margin שלילי זהה).
+         סימטרי — ההמבורגר יושב לבדו בקצה עמודת הגריד הימנית, אין יותר כפתור EN צמוד אליו. */
+      .hamburger { padding: 14px; margin: -14px; }
+    }
+</style>
+  <link rel="stylesheet" href="./page-transitions.css" />
+</head>
+<body>
+
+  <!-- TICKER -->
+  <div class="ticker-bar" role="status" aria-live="off" aria-label="עדכוני פסטיבל">
+    <div class="ticker-track-wrap">
+      <div class="ticker-track">
+        <span class="ticker-item">הכרטיסים Early Bird כבר במכירה — מהרו לפני שנגמרו</span>
+        <span class="ticker-item">ההופעה הראשונה הוכרזה — פרטים נוספים בקרוב</span>
+        <span class="ticker-item">חבילות נופש חדשות עם מלונות אילת — 3 לילות + שאטל לנמל</span>
+        <span class="ticker-item">11–14 בנובמבר 2026 · נמל אילת · 40 שנות פסטיבל ג׳אז ים סוף</span>
+        <span class="ticker-item">הכרטיסים Early Bird כבר במכירה — מהרו לפני שנגמרו</span>
+        <span class="ticker-item">ההופעה הראשונה הוכרזה — פרטים נוספים בקרוב</span>
+        <span class="ticker-item">חבילות נופש חדשות עם מלונות אילת — 3 לילות + שאטל לנמל</span>
+        <span class="ticker-item">11–14 בנובמבר 2026 · נמל אילת · 40 שנות פסטיבל ג׳אז ים סוף</span>
+        <span class="ticker-item">הכרטיסים Early Bird כבר במכירה — מהרו לפני שנגמרו</span>
+        <span class="ticker-item">ההופעה הראשונה הוכרזה — פרטים נוספים בקרוב</span>
+        <span class="ticker-item">חבילות נופש חדשות עם מלונות אילת — 3 לילות + שאטל לנמל</span>
+        <span class="ticker-item">11–14 בנובמבר 2026 · נמל אילת · 40 שנות פסטיבל ג׳אז ים סוף</span>
+        <span class="ticker-item">הכרטיסים Early Bird כבר במכירה — מהרו לפני שנגמרו</span>
+        <span class="ticker-item">ההופעה הראשונה הוכרזה — פרטים נוספים בקרוב</span>
+        <span class="ticker-item">חבילות נופש חדשות עם מלונות אילת — 3 לילות + שאטל לנמל</span>
+        <span class="ticker-item">11–14 בנובמבר 2026 · נמל אילת · 40 שנות פסטיבל ג׳אז ים סוף</span>
+      </div>
+    </div>
+    <span class="ticker-label">עדכונים</span>
+  </div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a class="nav-logo-tab" href="./index.html">
+      <img src="State=Vertical.svg?v=3" alt="Red Sea Jazz Festival" class="nav-logo-img" width="77" height="80" />
+    </a>
+    <div class="nav-inner">
+      <div class="mobile-menu-panel" id="mobileMenuPanel">
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-link-mobile-flat"><a href="./index.html" data-he="דף הבית" data-en="Home">דף הבית</a></li>
+        <li><a href="./index.html#artist-lineup-text">ליין אפ</a></li>
+        <li><a href="./lineup.html" class="active">לוח הופעות</a></li>
+        <li class="nav-link-mobile-flat"><a href="https://www.hotels.com/" target="_blank" rel="noopener">חבילות לינה</a></li>
+        <li><a href="./about.html">אודות</a></li>
+        <li><a href="./index.html#news">חדשות</a></li>
+        <li><a href="./merch.html">מרצ'יינדיז</a></li>
+        <li><a href="./past-artists.html">שנים קודמות</a></li>
+        <li class="nav-drop" id="navInfoDrop">
+          <button type="button" class="nav-drop-toggle" id="navDropBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavDrop(event)">
+            מידע חשוב
+            <svg class="nav-drop-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-drop-panel" id="navDropPanel">
+            <!-- הסעות: לינק חיצוני placeholder — יש לעדכן כשיתקבל קישור סופי -->
+            <a href="#">הסעות</a>
+            <a href="./faq.html">שאלות נפוצות</a>
+            <a href="#site-footer">יצירת קשר</a>
+          </div>
+        </li>
+        <li class="nav-link-mobile-flat"><a href="#">הסעות</a></li>
+        <li class="nav-link-mobile-flat"><a href="./faq.html">שאלות נפוצות</a></li>
+        <li class="nav-link-mobile-flat"><a href="#site-footer">יצירת קשר</a></li>
+      </ul>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-btn-secondary" href="./index.html#hotels">חבילות נופש</a>
+        <a class="nav-btn-primary" data-he="כרטיסים" data-en="Tickets" href="https://www.ticketmaster.co.il/homepage/ALL/iw" target="_blank" rel="noopener">כרטיסים</a>
+        <div class="nav-lang-sep"></div>
+        <button class="nav-btn-lang" id="langBtn" onclick="switchLang()">🇺🇸 EN</button>
+        <button class="hamburger" id="hamburger" aria-label="תפריט ניווט" aria-expanded="false" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-mobile-menu-actions" id="navMobileMenuActions">
+      <a class="nav-btn-primary" data-he="כרטיסים" data-en="Tickets" href="https://www.ticketmaster.co.il/homepage/ALL/iw" target="_blank" rel="noopener">כרטיסים</a>
+      <button class="nav-btn-lang" id="langBtnMobile" onclick="switchLang()">🇺🇸 EN</button>
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+  <div class="show-hero" id="showHero">
+    <div class="show-hero-ph" aria-hidden="true">♪</div>
+    <div class="show-hero-overlay"></div>
+<div class="show-hero-bottom">
+      <h1 class="show-artist-name-hero" id="showArtistNameHero">טוען...</h1>
+      <div class="show-artist-sub-hero" id="showArtistSubHero"></div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <main class="show-main" id="showMain">
+
+    <div id="showGlobalTagWrap"></div>
+    <p class="show-tagline" id="showTagline" style="display:none"></p>
+
+    <!-- Musicians — top of body -->
+    <div id="showMusiciansSection" style="display:none">
+      <div class="show-divider"></div>
+      <div class="show-section-label">נגנים</div>
+      <div class="show-musicians" id="showMusicians"></div>
+    </div>
+
+    <!-- Description -->
+    <div class="show-divider" id="showDescDivider"></div>
+    <div class="show-desc" id="showDesc"></div>
+    <p class="show-photo-credit" id="showPhotoCredit" style="display:none"></p>
+
+    <!-- SHOW CARDS — all performances by this artist, active one highlighted -->
+    <div class="show-divider"></div>
+    <div class="show-cards-list" id="showCardsList"></div>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="./footer.js?v=2"></script>
+
+  <script>
+    /* ── NAV ── */
+    var navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 40) { navbar.classList.add('scrolled'); document.documentElement.style.setProperty('--nav-h','64px'); }
+      else { navbar.classList.remove('scrolled'); document.documentElement.style.setProperty('--nav-h','100px'); }
+    }, { passive: true });
+    function toggleMenu() {
+      const hb = document.getElementById('hamburger');
+      const panel = document.getElementById('mobileMenuPanel');
+      const isOpen = panel?.classList.contains('open');
+      if (hb) hb.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      if (!panel) return;
+      if (!isOpen) {
+        // פתיחה: ה-nav מכיל overflow:hidden + backdrop-filter (שיוצר containing block
+        // ל-position:fixed) — זה חותך את תפריט המובייל המסך-מלא. לכן מנתקים זמנית ל-body.
+        // סטריפ העדכונים (.ticker-bar) לא זז ולא מתנתק — הוא נשאר fixed במיקומו
+        // המקורי מעל ה-nav תמיד, גם כשהתפריט פתוח.
+        if (panel.parentElement !== document.body) {
+          panel.__origParent = panel.parentElement;
+          panel.__origNext = panel.nextSibling;
+          document.body.appendChild(panel);
+        }
+        panel.classList.add('open');
+        document.body.classList.add('mobile-nav-open');
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        // פס הגלילה הכתום מופיע רק בזמן גלילה בפועל בתוך הפאנל, ונעלם
+        // כמה רגעים אחרי שהגלילה נעצרת (לא נשאר צבוע כל הזמן על המסך).
+        if (!panel.__scrollListenerAttached) {
+          panel.__scrollListenerAttached = true;
+          panel.addEventListener('scroll', () => {
+            panel.classList.add('scrolling');
+            clearTimeout(panel.__scrollHideTimer);
+            panel.__scrollHideTimer = setTimeout(() => panel.classList.remove('scrolling'), 800);
+          }, { passive: true });
+        }
+      } else {
+        panel.classList.remove('open');
+        closeNavDrop();
+        if (panel.__origParent) {
+          panel.__origParent.insertBefore(panel, panel.__origNext);
+        }
+        document.body.classList.remove('mobile-nav-open');
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+      }
+    }
+
+    // לחיצה על קישור ניווט בתוך התפריט הנייד הפתוח (למשל "ליין אפ") סוגרת
+    // אותו — בלעדי זה, גלילת עוגן באותו עמוד (כמו #artist-lineup-text)
+    // מתבצעת בפועל אבל נשארת מוסתרת מתחת לפאנל שנשאר פתוח, ונראית כאילו
+    // הלחיצה "לא מובילה לשום מקום".
+    document.getElementById('mobileMenuPanel')?.addEventListener('click', function(e) {
+      if (e.target.closest('a[href]') && document.body.classList.contains('mobile-nav-open')) {
+        toggleMenu();
+      }
+    });
+
+    // ── תפריט "מידע חשוב" (dropdown יחיד ברמה אחת) ─────────────────
+    (function initNavDrop() {
+      var panel = document.getElementById('navDropPanel');
+      if (panel && panel.parentElement !== document.body) {
+        document.body.appendChild(panel);
+      }
+    })();
+
+    function positionNavDropPanel() {
+      var btn = document.getElementById('navDropBtn');
+      var panel = document.getElementById('navDropPanel');
+      if (!btn || !panel) return;
+      var r = btn.getBoundingClientRect();
+      var panelWidth = panel.offsetWidth || 220;
+      var right = window.innerWidth - r.right;
+      right = Math.max(8, Math.min(right, window.innerWidth - panelWidth - 8));
+      panel.style.top = (r.bottom + 10) + 'px';
+      panel.style.right = right + 'px';
+      panel.style.left = 'auto';
+    }
+
+    function toggleNavDrop(e) {
+      if (e) e.stopPropagation();
+      var btn = document.getElementById('navDropBtn');
+      var panel = document.getElementById('navDropPanel');
+      if (!btn || !panel) return;
+      var willOpen = !panel.classList.contains('open');
+      if (willOpen) positionNavDropPanel();
+      panel.classList.toggle('open', willOpen);
+      btn.classList.toggle('open', willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+
+    function closeNavDrop() {
+      var btn = document.getElementById('navDropBtn');
+      var panel = document.getElementById('navDropPanel');
+      if (panel) panel.classList.remove('open');
+      if (btn) { btn.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = document.getElementById('navDropBtn');
+      var panel = document.getElementById('navDropPanel');
+      if (!panel || !panel.classList.contains('open')) return;
+      if (btn && btn.contains(e.target)) return;
+      if (panel.contains(e.target)) return;
+      closeNavDrop();
+    });
+
+    window.addEventListener('resize', function () {
+      var panel = document.getElementById('navDropPanel');
+      if (panel && panel.classList.contains('open')) positionNavDropPanel();
+    });
+
+    var _lang = 'he';
+    function switchLang() {
+      _lang = _lang==='he'?'en':'he';
+      document.querySelectorAll('.nav-btn-lang').forEach(function(el) {
+        el.textContent = _lang==='he'?'🇺🇸 EN':'🇮🇱 HE';
+      });
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       ARTIST DATA  (slug → artist; each artist has all their shows)
+    ──────────────────────────────────────────────────────────── */
+    var ARTISTS = {
+
+      'festival-opening': {
+        name: 'פתיחה רשמית — טקס יובל',
+        subtitle: 'טקס פתיחה חגיגי לכבוד 40 שנות הפסטיבל',
+        image: '../Graphig assets/artist-photos/festival-opening.jpg',
+        imgPosition: 'center 60%',
+        description: ['טקס הפתיחה הרשמי של פסטיבל ג׳אז ים סוף מהדורת היובל — 40 שנה לפסטיבל. חגיגת פתיחה עם אמנים, מוסיקה ומסר מיוחד לציון ארבעה עשורים של מוסיקה חיה על חוף ים סוף.'],
+        shows: [
+          { slug:'main-1111-1800', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'18:00', tag:'אירוע פתיחה', isHeadliner:false }
+        ]
+      },
+
+      'shalosh': {
+        name: 'SHALOSH',
+        subtitle: 'ג׳אז ישראלי עכשווי',
+        image: '../Graphig assets/artist-photos/shalosh.jpg',
+        imgPosition: 'center 25%',
+        description: ['שלישיית SHALOSH – ג׳אז ישראלי עכשווי שמשלב אנרגיה, עומק ורגישות. הם חוגגים בפסטיבל 2026 השקת אלבום ראשון, עם אורח מיוחד: רוני איתן.'],
+        shows: [
+          { slug:'main-1111-2000', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'20:00', tag:'השקת אלבום', isHeadliner:false },
+          { slug:'red-1311-2145', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'21:45', tag:'השקת אלבום · אורח: רוני איתן', isHeadliner:false }
+        ]
+      },
+
+      'las-piratas': {
+        name: 'Las Piratas Piratas',
+        subtitle: 'ג׳אז לטיני — כניסה חופשית',
+        image: '../Graphig assets/artist-photos/las-piratas.jpg',
+        imgPosition: 'center 40%',
+        description: ['Las Piratas Piratas מביאים ערבי ג׳אז לטיני אנרגטיים עם ריתמוסים חמים, כניסה חופשית ומוסיקה שגורמת לגוף לזוז. חגיגה אמיתית לפתיחת ולסיום הפסטיבל.'],
+        shows: [
+          { slug:'main-1111-2200', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'22:00', tag:'כניסה חופשית', isHeadliner:false },
+          { slug:'teal-1311-2230', stage:'Blue Dome', stageColor:'#ED1C24', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'22:30', tag:'כניסה חופשית', isHeadliner:false }
+        ]
+      },
+
+      'yotam-zilberstein': {
+        name: 'שלישיית יותם זילברשטיין',
+        subtitle: 'גיטרה ג׳אז — אמנות ורגישות',
+        image: '../Graphig assets/artist-photos/yotam-zilberstain.jpg',
+        description: ['שלישיית גיטרה ג׳אז של יותם זילברשטיין — שפה מוזיקלית ייחודית שמשלבת מסורת עם קול עכשווי. אמנות ורגישות עם גיטרה, בס ותופים.'],
+        shows: [
+          { slug:'red-1111-1900', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'19:00', tag:'', isHeadliner:false },
+          { slug:'red-1311-1630', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'16:30', tag:'', isHeadliner:false }
+        ]
+      },
+
+      'hadar-neiverg': {
+        name: 'הדר נויברג New Quartet',
+        subtitle: 'חליל, פסנתר, בס ותופים — ג׳אז / פיוז׳ן',
+        image: '../Graphig assets/artist-photos/hadar-neiverg.jpg',
+        description: ['הדר נויברג מביאה קוורטט חדש עם צליל מלוטש ומרגש — חליל, פסנתר, בס ותופים. ג׳אז / פיוז׳ן שמדבר לב ומייצר חיבור עמוק עם הקהל.'],
+        shows: [
+          { slug:'red-1111-2100', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'21:00', tag:'', isHeadliner:false },
+          { slug:'red-1411-1100', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'שבת', date:'14 בנובמבר 2026', time:'11:00', tag:'', isHeadliner:false }
+        ]
+      },
+
+      'kai-gluska': {
+        name: 'שישיית קאי גלוסקא',
+        subtitle: 'ג׳אז עכשווי ישראלי',
+        image: '../Graphig assets/artist-photos/kai-gluska.jpg',
+        description: ['שישיית הג׳אז של קאי גלוסקא — מוסיקה ישראלית עכשווית. צבע, אנרגיה וקול ייחודי שמתפתח בכל הופעה.'],
+        shows: [
+          { slug:'teal-1111-1830', stage:'Blue Dome', stageColor:'#ED1C24', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'18:30', tag:'', isHeadliner:false },
+          { slug:'teal-1211-2230', stage:'Blue Dome', stageColor:'#ED1C24', dayLabel:'יום ה׳', date:'12 בנובמבר 2026', time:'22:30', tag:'כניסה חופשית', isHeadliner:false }
+        ]
+      },
+
+      'ariel-bart': {
+        name: 'שלישיית אריאל ברט',
+        subtitle: 'השקת אלבום חדש',
+        image: '../Graphig assets/artist-photos/ariel-bart.jpg',
+        description: ['שלישיית אריאל ברט חוגגת השקת אלבום חדש — ערב ג׳אז אינטימי ומרגש. מוסיקה שיוצרת חיבור עמוק בין הנגנים לקהל.'],
+        shows: [
+          { slug:'teal-1111-2030', stage:'Blue Dome', stageColor:'#ED1C24', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'20:30', tag:'השקת אלבום', isHeadliner:false },
+          { slug:'red-1311-1100', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'11:00', tag:'השקת האלבום הרשמית', isHeadliner:false }
+        ]
+      },
+
+      'avot-uvanim': {
+        name: 'אבות ובנים — מפגש דורות',
+        subtitle: 'אלוארצ׳יק, גרוס, נחמיה, סאלם, פורטוגלי, צור, שטרקר',
+        tag: 'הפקת מקור',
+        image: '../Graphig assets/artist-photos/jazz-atmosphere.jpg',
+        description: ['הפקת מקור מרגשת — מפגש בין אמנים מדורות שונים של הג׳אז הישראלי. ערב מיוחד שמחבר בין ותיקים ועולים חדשים בצורה ייחודית ונוגעת ללב.'],
+        shows: [
+          { slug:'red-1211-1800', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ה׳', date:'12 בנובמבר 2026', time:'18:00', tag:'הפקת מקור', isHeadliner:false }
+        ]
+      },
+
+      'three-cohens': {
+        name: 'The 3 Cohens: Yuval, Anat & Avishai',
+        subtitle: '+ Big Band led by Oded Lev-Ari',
+        tagline: '׳המשפחה הראשונה׳ של הג׳אז הישראלי חוגגת ביג טיים!',
+        tag: 'Headliner · Artist Residence',
+        image: '../Graphig assets/artist-photos/3-cohens.jpg',
+        imgPosition: 'center 40%',
+        photoCredit: 'צילום: Yossi Zwecker',
+        musicians: ['ענת כהן – קלרינט','אבישי כהן – חצוצרה','יובל כהן – סקסופון סופרן','חגי אמיר – סקסופון אלט','אורי מנשה – סקסופון אלט','עמית פרידמן – סקסופון טנור','יהונתן כהן – סקסופון טנור','טל ורון – סקסופון בריטון','יובל פלג – חצוצרה','יונתן קולובסקי – חצוצרה','רוי זוזובסקי – חצוצרה','מתן כהן – חצוצרה','עודד מאיר – טרומבון','דור אסף – טרומבון','סלוצקי – טרומבון','טריפמן – טרומבון','קטיה טובול – פסנתר','אלון ניר – בס אקוסטי','אביב כהן – תופים','עודד לב-ארי – עיבודים וניצוח'],
+        description: [
+          'שלושת הכהנים – ענת (קלרינט), אבישי (חצוצרה) ויובל (סקסופון) – הם הרבה מעבר להרכב מוזיקלי; הם תופעת טבע משפחתית, שושלת מעוררת גאווה של ג׳אז בינלאומי שצמחה כאן בישראל. במקביל לקריירות סולו מסחררות חובקות עולם, האחים מקפידים תמיד לחזור הביתה, אל הבסיס. החיבור ביניהם, שנבנה במשך שנים של נגינה יחד בחדר הילדים, יצר שפה טלפתית, שבו האלתור המשותף הופך לטבע שני ומרגש. זהו הפרק הראשון בסדרת המופעים אותם מובילה ״אמנית הפסטיבל״ שלנו השנה, ענת.',
+          'כל אחד מהשלושה מביא לבמה מטען אדיר של עשייה והישגים. ענת כהן, נבחרה שוב ושוב לנגנית הקלרינט הטובה בעולם ועיטרה את שער מגזין DownBeat היוקרתי, מביאה את הווירטואוזיות שזיכתה אותה במועמדויות רבות לגראמי. אבישי כהן ביסס את מעמדו כאחד האמנים המובילים בלייבל האיכות הגרמני ECM. יובל כהן מצטרף עם אלבומו Winter Poems.',
+          'על העיבודים והניצוח אמון עודד לב-ארי – שיצר עבור הפרויקט עולם מוזיקלי המשלב תזמור עשיר ודיאלוג סוחף. מפגש חד-פעמי של אלתור, צבע, סווינג ואינטראקציה משפחתית במיטבה.'
+        ],
+        shows: [
+          { slug:'main-1211-2000', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ה׳', date:'12 בנובמבר 2026', time:'20:00', tag:'Headliner · Artist Residence', isHeadliner:true },
+          { slug:'yellow-1411-1000', stage:'Green Pavilion', stageColor:'#FEAA6B', dayLabel:'שבת', date:'14 בנובמבר 2026', time:'10:00', tag:'Artist Residence', isHeadliner:true }
+        ]
+      },
+
+      'gimbo-jazz': {
+        name: 'ג׳ימבו ג׳אז',
+        subtitle: 'אורח מיוחד: תמיר בר',
+        image: '../Graphig assets/artist-photos/gimbo-jazz.jpg',
+        imgPosition: '50% top',
+        description: ['ג׳ימבו ג׳אז מגיע לנמל אילת עם אורח מיוחד — תמיר בר. ג׳אז ישראלי אנרגטי לסיום לילה מושלם.'],
+        shows: [
+          { slug:'main-1211-2230', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ה׳', date:'12 בנובמבר 2026', time:'22:30', tag:'', isHeadliner:false }
+        ]
+      },
+
+      'lay-z-gordon': {
+        name: 'Lay Z Gordon',
+        subtitle: 'שופר, ג׳אז / היפ-הופ ישראלי',
+        image: '../Graphig assets/artist-photos/lay-z-gordon.jpg',
+        imgPosition: 'center 55%',
+        description: ['Lay Z Gordon מביא את הצליל הייחודי של שופר, ג׳אז והיפ-הופ ישראלי. צליל שאי אפשר להגדיר — רק לחוות.'],
+        shows: [
+          { slug:'red-1211-2100', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ה׳', date:'12 בנובמבר 2026', time:'21:00', tag:'', isHeadliner:false }
+        ]
+      },
+
+      'anat-cohen': {
+        name: 'Anat Cohen — Artist in Residence',
+        subtitle: 'קלרינטיסטית, מנהיגת ג׳אז בינלאומית',
+        tagline: 'אמנית הפסטיבל לשנת 2026',
+        tag: 'Artist in Residence',
+        image: '../Graphig assets/artist-photos/anat-cohen.jpg',
+        imgPosition: 'center 20%',
+        musicians: ['ענת כהן – קלרינט','Marcello Goncalves – גיטרה (הופעה שנייה)'],
+        description: [
+          'ענת כהן היא אחת מגדולות הקלרינטיסטיות בעולם. מנהיגת ג׳אז שנבחרה שוב ושוב לנגנית הקלרינט הטובה בעולם על ידי מגזין DownBeat, עם מועמדויות רבות לגראמי ואלבומים שמדברים בשפה עולמית.',
+          'בתפקיד Artist in Residence של פסטיבל 2026, ענת משתתפת בשלושה אירועים מגוונים — Master Class פתוחה לקהל הרחב, ומופע אינטימי עם הגיטריסט הברזילאי Marcello Goncalves. בנוסף, ענת מבצעת גם עם אחיה The 3 Cohens בשתי הופעות.'
+        ],
+        shows: [
+          { slug:'teal-1311-0930', stage:'Blue Dome', stageColor:'#ED1C24', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'09:30', tag:'Master Class', isHeadliner:false },
+          { slug:'teal-1411-1230', stage:'Blue Dome', stageColor:'#ED1C24', dayLabel:'שבת', date:'14 בנובמבר 2026', time:'12:30', tag:'Anat Cohen & Marcello Goncalves', isHeadliner:true }
+        ]
+      },
+
+      'eli-degibri': {
+        name: 'Eli Degibri Quartet',
+        subtitle: 'עם רביעיית כלי מיתר + אורח מיוחד: שם טוב לוי',
+        tag: 'Headliner · מיוחד לפסטיבל',
+        image: '../Graphig assets/artist-photos/eli-degibri.jpg',
+        imgPosition: 'center 8%',
+        description: ['רביעיית הג׳אז של אלי דה-ג׳יברי – מופע מיוחד לפסטיבל עם רביעיית כלי מיתר ואורח מיוחד: שם טוב לוי. הצלילים האינטלקטואליים של דה-ג׳יברי פוגשים את הלהט הרגשי של שם טוב לוי.'],
+        shows: [
+          { slug:'main-1311-1230', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'12:30', tag:'Headliner · מיוחד לפסטיבל', isHeadliner:true }
+        ]
+      },
+
+      'chava-alberstein': {
+        name: 'חוה אלברשטיין',
+        subtitle: 'ערב מיוחד עם עיבודי ג׳אז',
+        tag: 'Headliner · מיוחד לפסטיבל',
+        image: '../Graphig assets/artist-photos/chava-alberstein.jpg',
+        imgPosition: 'center 20%',
+        description: ['ערב מיוחד עם גדולת הזמרת הישראלית – חוה אלברשטיין. עיבודי ג׳אז ייחודיים לשיריה הנצחיים מביאים ממד חדש לפנינים מהרפרטואר העשיר שלה.'],
+        shows: [
+          { slug:'main-1311-2000', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'20:00', tag:'Headliner · מיוחד לפסטיבל', isHeadliner:true }
+        ]
+      },
+
+      'uriel-herman': {
+        name: 'רביעיית אוריאל הרמן',
+        subtitle: 'מארחת את רמי קליינשטיין',
+        image: '../Graphig assets/artist-photos/uriel-herman.jpg',
+        description: ['רביעיית אוריאל הרמן מזמינה את רמי קליינשטיין למפגש בין ג׳אז לפופ — שיתוף פעולה מפתיע ומרגש שיוצר שפה מוזיקלית חדשה ומרתקת.'],
+        shows: [
+          { slug:'red-1311-1400', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'14:00', tag:'', isHeadliner:false }
+        ]
+      },
+
+      'hagai-amir': {
+        name: 'שישיית חגי אמיר',
+        subtitle: 'דיאלוגים עם ברטוק — מוסיקה מקורית',
+        image: '../Graphig assets/artist-photos/hagai-amir.jpg',
+        description: ['שישיית חגי אמיר מציגה דיאלוגים עם ברטוק — מוסיקה מקורית שמשלבת ג׳אז ואפרו-ריתמוס בדרך יצירתית ומרתקת. יצירה ייחודית שמחברת בין מסורות עולם.'],
+        shows: [
+          { slug:'teal-1311-1800', stage:'Blue Dome', stageColor:'#ED1C24', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'18:00', tag:'', isHeadliner:false },
+          { slug:'yellow-1411-1200', stage:'Green Pavilion', stageColor:'#FEAA6B', dayLabel:'שבת', date:'14 בנובמבר 2026', time:'12:00', tag:'', isHeadliner:false }
+        ]
+      },
+
+      'idit-mintzer': {
+        name: 'עידית מינצר',
+        subtitle: 'ווקאל ג׳אז — שני קונצרטים בפסטיבל',
+        image: '../Graphig assets/artist-photos/idit-mintzer.jpg',
+        imgPosition: 'center 30%',
+        description: ['עידית מינצר מגיעה לפסטיבל בשני קונצרטים — ווקאל ג׳אז עם אישיות ומחויבות אמנותית ייחודית. הקונצרט השני בשיתוף יחזקאל רז בגיטרה, ערב אינטימי ומיוחד.'],
+        shows: [
+          { slug:'teal-1311-1515', stage:'Blue Dome', stageColor:'#ED1C24', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'15:15', tag:'קונצרט א׳', isHeadliner:false },
+          { slug:'red-1411-1345', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'שבת', date:'14 בנובמבר 2026', time:'13:45', tag:'קונצרט ב׳ — עם יחזקאל רז', isHeadliner:false }
+        ]
+      },
+
+      'jazz-orchestra': {
+        name: 'תזמורת הג׳אז הישראלית',
+        subtitle: 'מופע סיום — נטע ברזילי, גל דה פז, נונו ולירז צ׳רכי',
+        tag: 'Headliner · מופע סיום · הפקת מקור',
+        image: '../Graphig assets/artist-photos/jazz-orchestra.jpg',
+        description: ['הפקת מקור — מופע סיום מרהיב עם תזמורת הג׳אז הישראלית ואורחות מיוחדות: נטע ברזילי, גל דה פז, נונו ולירז צ׳רכי. מהדורת יובל לפסטיבל ג׳אז ים סוף — סיום הולם לחגיגה בת ארבעה ימים.'],
+        shows: [
+          { slug:'main-1411-1445', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'שבת', date:'14 בנובמבר 2026', time:'14:45', tag:'Headliner · מופע סיום · הפקת מקור', isHeadliner:true }
+        ]
+      },
+
+      /* ── פלייסהולדר: אמנים נוספים (שמות רנדומליים, יוחלפו ברשימה הסופית — ראו index.html) ── */
+      'wynton-marsalis': {
+        name: 'Wynton Marsalis & The Jazz at Lincoln Center Orchestra',
+        subtitle: 'ג׳אז מסורתי / ביג-בנד',
+        tag: 'Headliner',
+        description: ['חצוצרן, מלחין ומנצח אגדי ומנהיג תזמורת הג׳אז המובילה בעולם — ערב שלם של סווינג ואלתור ברמה הגבוהה ביותר.'],
+        shows: [ { slug:'main-1111-1100', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'11:00', tag:'Headliner', isHeadliner:true } ]
+      },
+      'diana-krall': {
+        name: 'Diana Krall',
+        subtitle: 'ג׳אז-ווקאלי / פסנתר',
+        tag: 'Headliner',
+        description: ['זמרת ופסנתרנית ג׳אז זוכת גראמי, ידועה בפרשנויות אינטימיות ומהוקצעות לסטנדרטים האמריקאיים.'],
+        shows: [ { slug:'main-1111-1230', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'12:30', tag:'Headliner', isHeadliner:true } ]
+      },
+      'kamasi-washington': {
+        name: 'Kamasi Washington & The Next Step',
+        subtitle: 'ג׳אז עכשווי / ספיריצ׳ואל ג׳אז',
+        tag: 'Headliner',
+        description: ['סקסופוניסט מלוס אנג׳לס שמוביל את דור הג׳אז החדש, עם הרכב אנרגטי שמשלב פאנק, סול ותזמורתיות.'],
+        shows: [ { slug:'main-1111-1400', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'14:00', tag:'Headliner', isHeadliner:true } ]
+      },
+      'snarky-puppy': {
+        name: 'Snarky Puppy',
+        subtitle: 'ג׳אז-פיוז׳ן',
+        tag: 'Headliner',
+        description: ['קולקטיב מוזיקלי אמריקאי זוכה גראמי, ידוע בהופעות חיות אנרגטיות שמערבבות פאנק, ג׳אז ומוזיקת עולם.'],
+        shows: [ { slug:'main-1111-1700', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'17:00', tag:'Headliner', isHeadliner:true } ]
+      },
+      'cecile-mclorin-salvant': {
+        name: 'Cécile McLorin Salvant',
+        subtitle: 'ג׳אז-ווקאלי',
+        description: ['זמרת ג׳אז זוכת גראמי הנחשבת לאחת הקוליות הבולטות בדורה, עם עומק פרשני יוצא דופן.'],
+        shows: [ { slug:'main-1111-1815', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'18:15', tag:'', isHeadliner:false } ]
+      },
+      'christian-mcbride': {
+        name: 'Christian McBride Trio',
+        subtitle: 'ג׳אז מודרני',
+        description: ['קונטרבסיסט זוכה גראמי הנחשב לאחד המבוקשים בעולם הג׳אז, בהרכב שלישייה קלאסי וקומפקטי.'],
+        shows: [ { slug:'main-1111-2045', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'20:45', tag:'', isHeadliner:false } ]
+      },
+      'joshua-redman': {
+        name: 'Joshua Redman Quartet',
+        subtitle: 'ג׳אז מודרני',
+        description: ['סקסופוניסט אמריקאי מהבולטים בדורו, עם רביעייה שמאזנת בין מסורת לחדשנות.'],
+        shows: [ { slug:'main-1111-2230', stage:'Main Stage', stageColor:'#4D0CFE', dayLabel:'יום ד׳', date:'11 בנובמבר 2026', time:'22:30', tag:'', isHeadliner:false } ]
+      },
+      'brad-mehldau': {
+        name: 'Brad Mehldau Trio',
+        subtitle: 'ג׳אז / פסנתר',
+        tag: 'Headliner',
+        description: ['אחד הפסנתרנים המשפיעים ביותר בג׳אז העכשווי, עם שלישייה שמצליחה לחבר בין באך לרדיוהד.'],
+        shows: [ { slug:'red-1211-1100', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ה׳', date:'12 בנובמבר 2026', time:'11:00', tag:'Headliner', isHeadliner:true } ]
+      },
+      'esperanza-spalding': {
+        name: 'Esperanza Spalding',
+        subtitle: 'ג׳אז / סול',
+        description: ['קונטרבסית וזמרת אמריקאית זוכת גראמי, פורצת גבולות בין ג׳אז, סול ופופ ניסיוני.'],
+        shows: [ { slug:'red-1211-1400', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ה׳', date:'12 בנובמבר 2026', time:'14:00', tag:'', isHeadliner:false } ]
+      },
+      'robert-glasper': {
+        name: 'Robert Glasper Experiment',
+        subtitle: 'ג׳אז / R&B',
+        description: ['פסנתרן ומפיק זוכה גראמי שמחבר בין ג׳אז, היפ-הופ ו-R&B בסאונד עכשווי וייחודי.'],
+        shows: [ { slug:'red-1211-1530', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ה׳', date:'12 בנובמבר 2026', time:'15:30', tag:'', isHeadliner:false } ]
+      },
+      'charles-lloyd': {
+        name: 'Charles Lloyd & The Marvels',
+        subtitle: 'ג׳אז',
+        description: ['סקסופוניסט ותיק ואגדי, עם הרכב The Marvels שמשלב ג׳אז, בלוז ופולק אמריקאי.'],
+        shows: [ { slug:'red-1211-1930', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ה׳', date:'12 בנובמבר 2026', time:'19:30', tag:'', isHeadliner:false } ]
+      },
+      'gregory-porter': {
+        name: 'Gregory Porter',
+        subtitle: 'ג׳אז-ווקאלי / סול',
+        description: ['זמר ג׳אז אמריקאי זוכה גראמי, בעל קול באס-בריטון עמוק וייחודי.'],
+        shows: [ { slug:'red-1211-2045', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ה׳', date:'12 בנובמבר 2026', time:'20:45', tag:'', isHeadliner:false } ]
+      },
+      'pat-metheny': {
+        name: 'Pat Metheny Unity Group',
+        subtitle: 'ג׳אז-פיוז׳ן',
+        description: ['גיטריסט זוכה גראמי מהמשפיעים בהיסטוריית הג׳אז, עם הרכב Unity Group התזמורתי.'],
+        shows: [ { slug:'red-1211-2230', stage:'Red Tent', stageColor:'#E873AE', dayLabel:'יום ה׳', date:'12 בנובמבר 2026', time:'22:30', tag:'', isHeadliner:false } ]
+      },
+      'chick-corea': {
+        name: 'Chick Corea Akoustic Band',
+        subtitle: 'ג׳אז / פיוז׳ן',
+        tag: 'Headliner',
+        description: ['הרכב שממשיך את מורשתו של הפסנתרן האגדי צ׳יק קוריאה, בערב של אלתור אקוסטי מבריק.'],
+        shows: [ { slug:'teal-1311-1100', stage:'Blue Dome', stageColor:'#ED1C24', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'11:00', tag:'Headliner', isHeadliner:true } ]
+      },
+      'brian-blade': {
+        name: 'Brian Blade & The Fellowship Band',
+        subtitle: 'ג׳אז',
+        description: ['מתופף אגדי עם הרכב Fellowship Band שלו — סאונד רך, נשימתי ורגיש.'],
+        shows: [ { slug:'teal-1311-1815', stage:'Blue Dome', stageColor:'#ED1C24', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'18:15', tag:'', isHeadliner:false } ]
+      },
+      'wayne-shorter': {
+        name: 'Wayne Shorter Legacy Quartet',
+        subtitle: 'ג׳אז מודרני',
+        tag: 'Headliner',
+        description: ['רביעייה שממשיכה את מורשתו הענקית של וויין שורטר, מנגן הסקסופון האגדי.'],
+        shows: [ { slug:'teal-1311-2045', stage:'Blue Dome', stageColor:'#ED1C24', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'20:45', tag:'Headliner', isHeadliner:true } ]
+      },
+      'terence-blanchard': {
+        name: 'Terence Blanchard & The E-Collective',
+        subtitle: 'ג׳אז / פיוז׳ן',
+        tag: 'Headliner',
+        description: ['חצוצרן ומלחין זוכה פרסי אוסקר, עם הרכב E-Collective האלקטרו-ג׳אזי שלו.'],
+        shows: [ { slug:'teal-1311-2300', stage:'Blue Dome', stageColor:'#ED1C24', dayLabel:'יום ו׳', date:'13 בנובמבר 2026', time:'23:00', tag:'Headliner', isHeadliner:true } ]
+      },
+      'john-scofield': {
+        name: 'John Scofield',
+        subtitle: 'ג׳אז / בלוז',
+        description: ['גיטריסט אגדי שסאונד הגיטרה הייחודי שלו עיצב דורות של נגני ג׳אז.'],
+        shows: [ { slug:'yellow-1411-1530', stage:'Green Pavilion', stageColor:'#FEAA6B', dayLabel:'שבת', date:'14 בנובמבר 2026', time:'15:30', tag:'', isHeadliner:false } ]
+      },
+      'marcus-miller': {
+        name: 'Marcus Miller',
+        subtitle: 'ג׳אז-פאנק / בס',
+        description: ['בסיסט ומפיק זוכה גראמי, מהמבוקשים בעולם הפאנק-ג׳אז.'],
+        shows: [ { slug:'yellow-1411-1700', stage:'Green Pavilion', stageColor:'#FEAA6B', dayLabel:'שבת', date:'14 בנובמבר 2026', time:'17:00', tag:'', isHeadliner:false } ]
+      },
+      'somi': {
+        name: 'Somi',
+        subtitle: 'ג׳אז / סול אפריקאי',
+        description: ['זמרת אמריקאית-רואנדית שמשלבת ג׳אז עם מוזיקה אפריקאית וסול.'],
+        shows: [ { slug:'yellow-1411-1815', stage:'Green Pavilion', stageColor:'#FEAA6B', dayLabel:'שבת', date:'14 בנובמבר 2026', time:'18:15', tag:'', isHeadliner:false } ]
+      },
+      'ambrose-akinmusire': {
+        name: 'Ambrose Akinmusire Quartet',
+        subtitle: 'ג׳אז עכשווי',
+        description: ['חצוצרן ומלחין מהקולות המרעננים בג׳אז העכשווי, עם רביעייה חדשנית.'],
+        shows: [ { slug:'yellow-1411-1930', stage:'Green Pavilion', stageColor:'#FEAA6B', dayLabel:'שבת', date:'14 בנובמבר 2026', time:'19:30', tag:'', isHeadliner:false } ]
+      },
+      'sivan-arbel': {
+        name: 'סיון ארבל',
+        subtitle: 'ווקאל ג׳אז',
+        description: ['זמרת ומלחינה ישראלית שמביאה קול ייחודי לסצנת הג׳אז הבינלאומית.'],
+        shows: [ { slug:'yellow-1411-2045', stage:'Green Pavilion', stageColor:'#FEAA6B', dayLabel:'שבת', date:'14 בנובמבר 2026', time:'20:45', tag:'', isHeadliner:false } ]
+      },
+      'mingus-big-band': {
+        name: 'Mingus Big Band',
+        subtitle: 'ביג-בנד / ג׳אז',
+        description: ['תזמורת שממשיכה את מורשתו של צ׳רלס מינגוס, באנרגיה גולמית ובלתי מתפשרת.'],
+        shows: [ { slug:'yellow-1411-2230', stage:'Green Pavilion', stageColor:'#FEAA6B', dayLabel:'שבת', date:'14 בנובמבר 2026', time:'22:30', tag:'', isHeadliner:false } ]
+      }
+
+    }; /* end ARTISTS */
+
+    /* Build slug → artist lookup from data */
+    var SLUG_TO_ARTIST = {};
+    Object.keys(ARTISTS).forEach(function(k) {
+      ARTISTS[k].shows.forEach(function(s) { SLUG_TO_ARTIST[s.slug] = k; });
+    });
+
+    /* ── POPULATE PAGE ── */
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var slug = params.get('show') || '';
+      var artistKey = params.get('artist') || SLUG_TO_ARTIST[slug];
+      if (!artistKey || !ARTISTS[artistKey]) { window.location.replace('./lineup.html'); return; }
+      var artist = ARTISTS[artistKey];
+
+      document.title = artist.name + ' · Red Sea Jazz Festival 2026';
+
+      /* Hero image */
+      if (artist.image) {
+        var hero = document.getElementById('showHero');
+        var img = new Image();
+        img.className = 'show-hero-img';
+        img.alt = artist.name;
+        if (artist.imgPosition) img.style.objectPosition = artist.imgPosition;
+        img.onload = function() { hero.insertBefore(img, hero.firstChild); };
+        img.src = artist.image;
+      }
+
+      /* Hero text */
+      document.getElementById('showArtistNameHero').textContent = artist.name;
+      document.getElementById('showArtistSubHero').textContent = artist.subtitle || '';
+
+      /* Global tag */
+      if (artist.tag) {
+        var t = document.createElement('span');
+        t.className = 'show-global-tag';
+        t.textContent = artist.tag;
+        document.getElementById('showGlobalTagWrap').appendChild(t);
+      }
+
+      /* Tagline */
+      if (artist.tagline) {
+        var tl = document.getElementById('showTagline');
+        tl.textContent = artist.tagline; tl.style.display = 'block';
+      }
+
+      /* Musicians */
+      if (artist.musicians && artist.musicians.length) {
+        document.getElementById('showMusiciansSection').style.display = '';
+        document.getElementById('showMusicians').innerHTML = artist.musicians.map(function(m){
+          return '<span class="show-musician-pill">' + m + '</span>';
+        }).join('');
+      }
+
+      /* Description */
+      if (artist.description && artist.description.length) {
+        document.getElementById('showDesc').innerHTML = artist.description.map(function(p){
+          return '<p>' + p + '</p>';
+        }).join('');
+      }
+
+      /* אין תג/tagline/נגנים לפני התיאור — הקו המפריד שלפניו נשאר "תלוי"
+         בלי שום כותרת להפריד ממנה, אז מסתירים אותו ומקרבים את התיאור
+         לתמונה ל-24px (במקום ה-padding-top הרגיל של הסקשן). */
+      var hasLeadContent = !!artist.tag || !!artist.tagline || !!(artist.musicians && artist.musicians.length);
+      document.getElementById('showDescDivider').style.display = hasLeadContent ? '' : 'none';
+      document.getElementById('showMain').classList.toggle('no-lead-content', !hasLeadContent);
+
+      /* Photo credit */
+      if (artist.photoCredit) {
+        var pc = document.getElementById('showPhotoCredit');
+        pc.textContent = artist.photoCredit; pc.style.display = 'block';
+      }
+
+      /* Show cards */
+      var list = document.getElementById('showCardsList');
+      artist.shows.forEach(function(show) {
+        var isActive = (show.slug === slug);
+        var card = document.createElement('div');
+        card.className = 'show-perf-card' + (isActive ? ' active' : '');
+
+        var tagHtml = show.tag
+          ? '<span class="show-perf-tag' + (show.isHeadliner ? ' headliner' : '') + '">' + show.tag + '</span>'
+          : '';
+
+        card.innerHTML =
+          '<div class="show-perf-accent" style="background:' + show.stageColor + '"></div>' +
+          '<div class="show-perf-info">' +
+            '<h2 class="show-perf-stage" style="color:' + show.stageColor + '">' + show.stage + '</h2>' +
+            '<div class="show-perf-datetime">' + show.dayLabel + ' &nbsp;·&nbsp; ' + show.date + ' &nbsp;·&nbsp; ' + show.time + '</div>' +
+            tagHtml +
+          '</div>' +
+          '<div class="show-perf-actions">' +
+            '<a class="show-perf-ticket-btn" href="https://www.ticketmaster.co.il/homepage/ALL/iw" target="_blank" rel="noopener">כרטיסים ←</a>' +
+          '</div>';
+
+        list.appendChild(card);
+      });
+    })();
+
+    function _hexRgba(hex, a) {
+      var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+      return 'rgba('+r+','+g+','+b+','+a+')';
+    }
+  </script>
+  <script src="./page-transitions.js"></script>
+
+  <!-- ── WINTER EDITION 2027 ─────────────────────────────────────────────
+       Generated by _tools/make_winter.py. Overrides that a colour swap can't express.
+       Injected right before </body> so it wins over the page's own <style> blocks. -->
+  <style id="winter-theme">
+    /* button gradient: violet → pink → peach (the hills in the client's artwork) */
+    :root { --btn-gradient: linear-gradient(135deg, #4D0CFE, #E873AE, #FEAA6B); }
+    /* ticker: electric violet bar with peach label, as the poster */
+    .ticker-bar { background: #4D0CFE; }
+    .ticker-label { color: #FEAA6B; }
+    /* footer legal links: summer used --teal (now red) — unreadable on plum */
+    .footer-bottom a { color: #FEAA6B; }
+    /* day-1 artist pills are pink now: dark text instead of white for contrast */
+    .alt-artist-btn[data-day="1"] { --pill-text: var(--text); }
+  </style>
+</body>
+</html>
