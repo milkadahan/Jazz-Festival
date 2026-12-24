@@ -5,7 +5,7 @@
 | גרסה | איפה בקוד | לינק חי (GitHub Pages) | גרסה קפואה ב-git |
 |---|---|---|---|
 | **קיץ 2026** (40 חוגגים, 11–14.11.26) | שורש הריפו (`index.html`, `lineup.html`…) | https://milkadahan.github.io/Jazz-Festival/ | תגית `summer-2026-final` |
-| **חורף 2027** (מהדורת חורף #16, 18–20.2.27) | תיקיית `winter/` | https://milkadahan.github.io/Jazz-Festival/winter/ | — (בעבודה) |
+| **חורף 2027** (מהדורת חורף #16, 18–20.2.27) | תיקיית `winter/` | https://milkadahan.github.io/Jazz-Festival/winter/ · ללקוחה: https://jazz-festival-winter.vercel.app | — (בעבודה) |
 
 **כשמילכה אומרת "גרסת הקיץ"**: עובדים על הקבצים בשורש בלבד.
 **כשמילכה אומרת "גרסת החורף"**: עובדים על `winter/` בלבד.
@@ -108,7 +108,7 @@
 - הסרטון מתחלף גם כשרוחב החלון חוצה 768px. קודם הדפדפן בחר סרטון רק בטעינה, ובחלון שהוקטן הופיע סרטון הדסקטופ חתוך.
 - אחרי רינדור חדש של סרטון המובייל מעלים את `?v=` ב-`winter/index.html`, אחרת נשאר סרטון ישן ב-cache.
 - הרצת `winter_assets.py` משנה גם את `hero-lockup.svg` של הדסקטופ. אחרי הרצה מחזירים אותו: `git checkout -- winter/assets/hero-lockup.svg`.
-- **לינק ללקוחה:** https://jazz-festival-winter.vercel.app (פרויקט Vercel `jazz-festival-winter`, חסום לגוגל ב-noindex). נפרס ידנית מתיקייה זמנית שמכילה רק את `winter/`, האייקונים והקבצים המשותפים שהוא טוען. לא מחובר ל-git, כך ששינוי חדש דורש פריסה מחדש.
+- **לינק ללקוחה:** https://jazz-festival-winter.vercel.app (פרויקט Vercel `jazz-festival-winter`, חסום לגוגל ב-noindex). לא מחובר ל-git, כך ששינוי חדש דורש פריסה מחדש: `_tools/build_vercel_preview.py` (הוראות בראש הקובץ).
 
 ### פתוח: תוכן שעדיין של הקיץ בגרסת החורף
 - טקסט הטיקר: "11–14 בנובמבר", "40 שנות פסטיבל".
