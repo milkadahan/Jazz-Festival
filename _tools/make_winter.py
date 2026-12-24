@@ -129,8 +129,14 @@ WINTER_STYLE = """
     .ticker-label { color: #FEAA6B; }
     /* footer legal links: summer used --teal (now red) — unreadable on plum */
     .footer-bottom a { color: #FEAA6B; }
-    /* day-1 artist pills are pink now: dark text instead of white for contrast */
-    .alt-artist-btn[data-day="1"] { --pill-text: var(--text); }
+    /* artist tags: the client's four brand colours toned down to pastel, plum type
+       (client via Milka, 23.12) — home line-up, past artists and anywhere else they appear */
+    :root { --pastel-pink: #F4B9D6; --pastel-red: #F7999C; --pastel-peach: #FEC9A1; --pastel-violet: #B89EFF; }
+    #artist-lineup-text {
+      --day-1: var(--pastel-pink); --day-2: var(--pastel-red);
+      --day-3: var(--pastel-peach); --day-4: var(--pastel-violet);
+    }
+    .alt-artist-btn[data-day], .alt-artist-btn[data-day]:hover { --pill-text: #422580 !important; }
   </style>
 """
 
@@ -142,11 +148,33 @@ INDEX_STYLE = """
     .hero-scroll-cue { display: none !important; }
     /* corner date tag removed — the date sits in the lockup; logo moves up */
     .hero-main-content { top: 33%; }
+    /* the <picture> wrappers (phone vs desktop art) must not change the desktop layout:
+       its <source> renders as a block here, which would add a flex gap above the logo */
+    .hero-bg-pic { display: contents; }
+    .hero-logo-pic { display: flex; width: 100%; justify-content: center; align-items: center; }
     @media (max-width: 768px) {
-      .hero-main-logo { width: 100%; max-width: 440px; }
-      .hero-main-content { top: auto; padding-top: 28px; padding-inline: 12px; }
-      /* portrait crop: keep the moon, the ferris wheel and the right palms in frame */
-      .hero-bg-video, .hero-bg-fallback { object-position: 76% center !important; }
+      /* phones: own portrait video (the whole poster scene) + the stacked lockup, centred
+         in the sky above the hills — the hills start at ~55% of the banner (Milka, 23.12) */
+      /* short/wide phones crop the portrait video top+bottom: crop the sky, not the
+         town, so the skyline stays above the countdown card */
+      .hero-bg-video, .hero-bg-fallback { object-position: center bottom !important; }
+      .hero-main-content {
+        top: auto; flex: 0 0 auto; height: 52%;
+        padding: 30px 12px 0; justify-content: center;
+      }
+      .hero-logo-pic { height: 100%; min-height: 0; }
+      .hero-main-logo {
+        width: min(260px, 70%); height: auto; max-height: 90%;
+        object-fit: contain;
+      }
+    }
+    @media (max-width: 768px) and (max-aspect-ratio: 3/5) {
+      /* tall phones (no vertical crop): the hills start lower, give the lockup more room */
+      .hero-main-content { height: 55%; }
+    }
+    @media (max-width: 768px) and (min-aspect-ratio: 2/3) {
+      /* short phones (iPhone SE…): the hills sit higher once the sky is cropped */
+      .hero-main-content { height: 46%; padding-top: 24px; }
     }
     /* Free-entry Pass + hotel-package banners: plain winter rectangles until the
        client sends winter artwork for them */
@@ -162,6 +190,14 @@ INDEX_STYLE = """
 
 
 PAGE_STYLE = {
+    "past-artists.html": """
+  <style id="winter-theme-past">
+    /* past-artist pills: the four pastel tints in turn, as the home line-up cloud */
+    .past-artists-grid .alt-artist-btn:nth-child(4n+2) { --pill-bg: var(--pastel-pink) !important; }
+    .past-artists-grid .alt-artist-btn:nth-child(4n+3) { --pill-bg: var(--pastel-peach) !important; }
+    .past-artists-grid .alt-artist-btn:nth-child(4n+4) { --pill-bg: var(--pastel-red) !important; }
+  </style>
+""",
     "lineup.html": """
   <style id="winter-theme-lineup">
     /* header art: winter scene — shift so the moon + hills (not the water) sit in view */
@@ -215,9 +251,32 @@ def winter_index(s):
     a = s.index('<svg class="hero-main-logo"')
     b = s.index("</svg>", a) + len("</svg>")
     assert "<svg" not in s[a + 4:b - 6], "nested svg inside hero logo"
-    s = s[:a] + ('<img class="hero-main-logo" src="./assets/hero-lockup.svg" '
+    s = s[:a] + ('<picture class="hero-logo-pic">'
+                 '<source media="(max-width: 768px)" srcset="./assets/hero-lockup-vertical.png?v=2" width="1047" height="1377">'
+                 '<img class="hero-main-logo" src="./assets/hero-lockup.svg" '
                  'alt="Red Sea Jazz Festival — מהדורת חורף #16 · 18–20.2.27 · סופשבוע של ג׳אז באילת" '
-                 'width="925" height="303" fetchpriority="high">') + s[b:]
+                 'width="925" height="303" fetchpriority="high"></picture>') + s[b:]
+    # phones get their own portrait cut of the video (and its first frame as poster/fallback)
+    s = one(s, '<source src="./assets/hero-video.mp4" type="video/mp4">',
+            '<source src="./assets/hero-video-mobile.mp4?v=3" type="video/mp4" media="(max-width: 768px)">\n'
+            '        <source src="./assets/hero-video.mp4" type="video/mp4">', "hero video source")
+    a = s.index('<img class="hero-bg-fallback"')
+    b = s.index(">", a) + 1
+    s = s[:a] + ('<picture class="hero-bg-pic"><source media="(max-width: 768px)" '
+                 'srcset="./assets/hero-poster-mobile.jpg?v=3" width="720" height="1280">'
+                 + s[a:b] + '</picture>') + s[b:]
+    a = s.index("</video>", s.index('<video class="hero-bg-video"')) + len("</video>")
+    s = s[:a] + '''
+      <script>
+        /* phones: portrait poster frame too. <source media> is only read at load, so when the
+           width crosses 768px (resized window, rotated tablet) reload the matching cut */
+        (function (video) {
+          var mq = matchMedia('(max-width: 768px)');
+          function poster() { video.poster = mq.matches ? './assets/hero-poster-mobile.jpg?v=3' : './assets/hero-poster.jpg'; }
+          poster();
+          mq.addEventListener('change', function () { poster(); video.load(); video.play().catch(function () {}); });
+        })(document.currentScript.previousElementSibling);
+      </script>''' + s[a:]
     # corner date tag: removed (Milka, 23.12) — the date is in the client's lockup
     s, n = re.subn(r'\n\s*<img class="hero-date-badge"[^>]*>', "", s)
     assert n == 1, "hero date badge not found"
@@ -249,7 +308,7 @@ def main():
             if name == "past-artists.html":
                 # past-artist pills: violet bg — lilac type (as the poster) instead of plum
                 s = one(s, "--pill-bg:var(--primary);--pill-text:#422580;",
-                        "--pill-bg:var(--primary);--pill-text:#F7DCF0;", "past-artist pill colours")
+                        "--pill-bg:var(--pastel-violet);--pill-text:#422580;", "past-artist pill colours")
             if name in PAGE_STYLE:
                 s = one(s, "</body>", PAGE_STYLE[name] + "</body>", f"</body> in {name}")
             s = one(s, "</body>", WINTER_STYLE + "</body>", f"</body> in {name}")

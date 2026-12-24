@@ -3629,8 +3629,14 @@
     .ticker-label { color: #FEAA6B; }
     /* footer legal links: summer used --teal (now red) — unreadable on plum */
     .footer-bottom a { color: #FEAA6B; }
-    /* day-1 artist pills are pink now: dark text instead of white for contrast */
-    .alt-artist-btn[data-day="1"] { --pill-text: var(--text); }
+    /* artist tags: the client's four brand colours toned down to pastel, plum type
+       (client via Milka, 23.12) — home line-up, past artists and anywhere else they appear */
+    :root { --pastel-pink: #F4B9D6; --pastel-red: #F7999C; --pastel-peach: #FEC9A1; --pastel-violet: #B89EFF; }
+    #artist-lineup-text {
+      --day-1: var(--pastel-pink); --day-2: var(--pastel-red);
+      --day-3: var(--pastel-peach); --day-4: var(--pastel-violet);
+    }
+    .alt-artist-btn[data-day], .alt-artist-btn[data-day]:hover { --pill-text: #422580 !important; }
   </style>
 </body>
 </html>

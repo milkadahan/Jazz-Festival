@@ -13,9 +13,12 @@ Outputs into winter/assets/:
   corner-subtract.svg, icons/*.svg   recoloured copies
 
 Needs: pymupdf, pillow, numpy, fonttools, brotli, and ffmpeg on PATH.
-Usage:  python winter_assets.py <path/to/WINTER_JAZZ27_LAST02.ai> [--no-video]
+  hero-lockup-vertical.png   stacked lockup for phones (transparent, 3x)
+  hero-video-mobile.mp4, hero-poster-mobile.jpg   portrait cut (1080x1920), with --mobile
+
+Usage:  python winter_assets.py <path/to/WINTER_JAZZ27_LAST02.ai> [--mobile] [--no-video]
 """
-import io, math, os, re, subprocess, sys
+import io, math, multiprocessing, os, re, subprocess, sys
 import numpy as np
 import pymupdf
 from PIL import Image, ImageDraw, ImageFilter
@@ -40,6 +43,36 @@ SX = W / 1080.0           # horizontal stretch for the smooth hill shapes
 BASE = 1610.0             # page y of the poster's ground line
 FPS, SECONDS = 24, 10
 WHEEL_SCALE = 1.35        # ferris wheel drawn 35% larger than in the poster (Milka, 23.12)
+U = 1.0                   # size factor for screen-space motion (waves, birds, plane, sway)
+PLANE_Y0, PLANE_DY, PLANE_LEN = 300, 250, 120   # plane path: start height, climb, sprite length
+MOBILE = False
+LAYOUT = {}               # sprite name -> (centre x, scale); overrides the poster position
+HIDE = ()                 # sprites left out of the scene
+MOON_AT = None            # moon centre (x, y) override
+PINK_ZOOM = 1.0           # pink hill enlarged from its bottom-right corner
+
+
+def use_mobile():
+    """Portrait cut for phones (client: 'more of the elements inside, a bit of the mountains').
+    The poster's own composition at uniform scale: the full 1080-unit width — left palms,
+    hotels, wheel, moon, lighthouse, right palms and all three hills — in a 1080x1920 frame.
+    The horizon sits low (76%) so the sky above holds the vertical lockup and the
+    countdown card covers only water."""
+    global W, H, HORIZON, K, SX, U, PLANE_Y0, PLANE_DY, PLANE_LEN, MOBILE
+    global WHEEL_SCALE, LAYOUT, HIDE, MOON_AT, PINK_ZOOM
+    W, H = 1080, 1920
+    HORIZON = 1460
+    K = SX = 1.0
+    U = K / 1.25
+    PLANE_Y0, PLANE_DY, PLANE_LEN = 1090, 50, 100   # between the lockup and the hills
+    MOBILE = True
+    # Milka, 24.12: the underwater observatory is Eilat's landmark - keep it clear
+    # on the pink hill, about as tall as the hotels, and drop the left palms so the frame has air
+    WHEEL_SCALE = 1.9
+    LAYOUT = {"hotels": (235, 1.0), "wheel": (560, 1.9), "lighthouse": (868, 1.1)}
+    HIDE = ("palmsL",)
+    MOON_AT = (708, 1272)
+    PINK_ZOOM = 1.9
 
 
 def rgb(c):
@@ -116,7 +149,76 @@ def build_lockup(src):
         svg, n = re.subn(r'<path(?=[^>]*fill="#4d0cfe")(?=[^>]*d="M[^"]{0,120}Z")[^>]*/>', "", svg)
     print(f"  lockup: removed {n} background path(s)")
     open(os.path.join(OUT, "hero-lockup.svg"), "w").write(svg)
+    build_lockup_vertical(src)
     return (x1 - x0, y1 - y0 + GAP)
+
+
+def _strip_bg(svg):
+    svg, n = re.subn(r'<path[^>]*?d="M\s*-?[\d.]+\s+-?[\d.]+\s+H\s*-?[\d.]+\s+V\s*-?[\d.]+\s+H\s*-?[\d.]+\s+Z\s*"[^>]*fill="#4d0cfe"[^>]*/>', "", svg)
+    if n == 0:
+        svg, n = re.subn(r'<path(?=[^>]*fill="#4d0cfe")(?=[^>]*d="M[^"]{0,120}Z")[^>]*/>', "", svg)
+    return svg, n
+
+
+def build_lockup_vertical(src, scale=3):
+    """Stacked lockup for phones (Milka, 23.12): RED SEA / JAZZ / FESTIVAL centred one
+    above the other, the date strip + #16 stamp block centred below — the client's own
+    vector pieces, composed in PDF space. Output is a transparent PNG at `scale`x:
+    MuPDF's SVG export drops the per-piece clips and Chrome won't draw the artwork's
+    luminance masks inside a cropped viewport, so SVG isn't reliable here.
+    `src` is the lockup document build_lockup already stripped down."""
+    words = [  # clip (page units), glyph top, glyph bottom
+        (pymupdf.Rect(95, 492, 405, 578), 499, 571),     # RED SEA
+        (pymupdf.Rect(425, 448, 700, 602), 452, 599),    # JAZZ
+        (pymupdf.Rect(700, 485, 1020, 572), 489, 567),   # FESTIVAL
+    ]
+    block = pymupdf.Rect(488, 606, 1020, 748)            # date strip + tagline + stamp
+    BS, GAP, BGAP, PAD = 0.64, 16, 24, 4
+    wc = math.ceil(max(block.width * BS, max(r.width for r, _, _ in words)) + 2 * PAD)
+    y, place = 0.0, []
+    for r, gt, gb in words:
+        top = y - (gt - r.y0)
+        place.append((r, pymupdf.Rect((wc - r.width) / 2, top, (wc + r.width) / 2, top + r.height)))
+        y = top + (gb - r.y0) + GAP
+    y += BGAP - GAP
+    place.append((block, pymupdf.Rect((wc - block.width * BS) / 2, y,
+                                      (wc + block.width * BS) / 2, y + block.height * BS)))
+    y0 = place[0][1].y0 - PAD
+    doc = pymupdf.open()
+    page = doc.new_page(width=wc, height=math.ceil(y + block.height * BS + PAD - y0))
+    page.draw_rect(page.rect, color=None, fill=[c / 255 for c in VIOLET])
+    keep = []   # piece documents must stay alive: show_pdf_page caches by document identity
+    for i, (r, t) in enumerate(place):
+        t = t + (0, -y0, 0, -y0)
+        if i == len(place) - 1:      # nothing else sits around the date block
+            page.show_pdf_page(t, src, 0, clip=r)
+            continue
+        piece = pymupdf.open(stream=src.tobytes(), filetype="pdf")   # words overlap: isolate each
+        pp = piece[0]
+        for o in [(-10, -10, 1090, r.y0), (-10, r.y1, 1090, 1930), (-10, r.y0, r.x0, r.y1), (r.x1, r.y0, 1090, r.y1)]:
+            pp.add_redact_annot(pymupdf.Rect(o))
+        pp.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_REMOVE,
+                            graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED)
+        keep.append(piece)
+        page.show_pdf_page(t, piece, 0, clip=r)
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
+    a = np.frombuffer(pix.samples, np.uint8).reshape(pix.h, pix.w, 3).astype(np.float32)
+    # lilac-on-violet → lilac with alpha. The words are lilac only, so all their violet
+    # goes (letter counters too). In the date block only the open background goes: the
+    # violet type on the lilac strips and the stamp's inner disc are enclosed, they stay.
+    v, l = np.array(VIOLET, np.float32), np.array(LILAC, np.float32)
+    tt = np.clip(((a - v) @ (l - v)) / ((l - v) @ (l - v)), 0, 1)
+    m = Image.fromarray(np.where(tt < 0.5, 0, 255).astype(np.uint8), "L").copy()   # writable
+    ImageDraw.floodfill(m, (0, 0), 128)
+    open_bg = Image.fromarray(np.where(np.array(m) == 128, 255, 0).astype(np.uint8), "L")
+    bg = np.array(open_bg.filter(ImageFilter.MaxFilter(5))) > 0   # + the antialiased rim
+    bg[:int((place[-1][1].y0 - y0) * scale) - 6] = True
+    rgba = np.dstack([a, np.full(a.shape[:2], 255, np.float32)])
+    rgba[bg, :3] = l
+    rgba[bg, 3] = tt[bg] * 255
+    Image.fromarray(rgba.round().astype(np.uint8), "RGBA").save(
+        os.path.join(OUT, "hero-lockup-vertical.png"), optimize=True)
+    print(f"  vertical lockup {wc:.0f}x{page.rect.height:.0f} (png {pix.w}x{pix.h})")
 
 
 def glyph_path(text, size, weight=700):
@@ -217,7 +319,14 @@ def build_layers(src_page):
         return render(pg, Mw, clip)
 
     red_l = stretched(red)
-    pink_l = stretched(pink)
+    if PINK_ZOOM == 1:
+        pink_l = stretched(pink)
+    else:      # re-rendered from the vectors (stays sharp), cropped to the bottom-right corner
+        z = PINK_ZOOM
+        _, pg = draw_paths(pink)
+        pink_l = render(pg, pymupdf.Matrix(SX * z, K * z),
+                        pymupdf.Rect(1080 - 1080 / z, BASE + 1 - (BASE + 1 - 1150) / z, 1080, BASE + 1))
+        pink_l = pink_l.resize(red_l.size, Image.LANCZOS) if pink_l.size != red_l.size else pink_l
     ground_l = stretched(ground)
     # peach hill = horizontal gradient (234,149,78)->(255,175,91) screened over the red, inside its clip
     pm = np.array(stretched([{"items": peach_clip[0]["items"], "even_odd": False}], (0, 0, 0)))[..., 3]
@@ -238,7 +347,7 @@ def build_layers(src_page):
 
     sprites = {}
     for k in ("plane", "palmsL", "hotels", "lighthouse", "palmsR"):
-        sprites[k] = sprite(groups[k])
+        sprites[k] = sprite(groups[k], LAYOUT.get(k, (0, K))[1])
     sprites["wheel"] = sprite(groups["wheel"], K * WHEEL_SCALE)   # a bit bigger so the turning reads
     birds = [sprite([p], K * 2) for p in groups["birds"]]          # hi-res: they grow as they fly off
     plane_big = sprite(groups["plane"], K * 2.3)
@@ -251,6 +360,14 @@ def place_x(r):
     """Scene x of a sprite's left edge: its centre follows the stretched hills."""
     cx = (r.x0 + r.x1) / 2 * SX
     return round(cx - r.width * K / 2)
+
+
+def place_sprite(k, img, r):
+    """Top-left of a silhouette: poster position, or the LAYOUT override on the ground line."""
+    if k not in LAYOUT:
+        return place_x(r), place_y(r)
+    cx, s = LAYOUT[k]
+    return round(cx - img.width / 2), round(HORIZON - (BASE - r.y0) * s)
 
 
 def place_y(r):
@@ -413,22 +530,26 @@ class Scene:
         mi, mr = L["moon"]
         self.moon_img, self.moon_r = mi, mr
         self.moon_x, self.moon_y = place_x(mr), place_y(mr)
+        if MOON_AT:
+            self.moon_x, self.moon_y = round(MOON_AT[0] - mi.width / 2), round(MOON_AT[1] - mi.height / 2)
         self.moon_c = (self.moon_x + mi.width / 2, self.moon_y + mi.height / 2)
         self.moon_rad = mi.width / 2
         self.glow = glow_sprite(int(self.moon_rad * 1.9))
         self.sky = Image.new("RGBA", (W, H), VIOLET + (255,))
         hills = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        for k in ("red", "peach", "pink"):
+        for k in (("pink", "red", "peach") if PINK_ZOOM != 1 else ("red", "peach", "pink")):
             hills.alpha_composite(L[k], (0, L["top"]))
         self.hills = hills
         static = Image.new("RGBA", (W, H), (0, 0, 0, 0))     # silhouettes that don't move
         for k in ("hotels", "lighthouse"):
             img, r = L["sprites"][k]
-            static.alpha_composite(img, (place_x(r), place_y(r)))
+            static.alpha_composite(img, place_sprite(k, img, r))
         static.alpha_composite(L["ground"], (0, L["top"]))
         self.static = static
         self.palms = []
         for k, ph in (("palmsL", 0.0), ("palmsR", 0.9)):
+            if k in HIDE:
+                continue
             img, r = L["sprites"][k]
             self.palms.append((img, place_x(r), place_y(r), ph))
         wimg, wr = L["sprites"]["wheel"]
@@ -436,8 +557,10 @@ class Scene:
         # same centre as in the poster, standing on the ground line
         self.wheel_xy = (round((wr.x0 + wr.x1) / 2 * SX - wimg.width / 2),
                          round(HORIZON - (BASE - wr.y0) * K * WHEEL_SCALE))
+        if "wheel" in LAYOUT:
+            self.wheel_xy = place_sprite("wheel", wimg, wr)
         # plane: a clean side-view airliner, nose pointing +x (rotated to the heading per frame)
-        self.plane = airliner(120)
+        self.plane = airliner(PLANE_LEN)
         # birds: lift off from around the moon, then spread out and climb across the sky.
         # Each bird runs its own 5 s life (2 per loop), staggered, so the flock is continuous.
         rng = np.random.default_rng(5)
@@ -449,7 +572,7 @@ class Scene:
             sx = self.moon_c[0] + ((r.x0 + r.x1) / 2 - mcx) * K + rng.normal(0, 18)
             sy = self.moon_c[1] + ((r.y0 + r.y1) / 2 - mcy) * K + rng.normal(0, 12)
             ang = math.radians(rng.uniform(-168, -40))      # mostly up-and-left, some up-right
-            dist = rng.uniform(450, 1000)
+            dist = rng.uniform(450, 1000) * (0.62 if MOBILE else 1.0)
             self.birds.append(dict(img=img, sx=sx, sy=sy, ang=ang, dist=dist,
                                    off=i / 26.0, ph=rng.uniform(0, 1), curl=rng.uniform(-0.25, 0.25)))
         self._make_waves()
@@ -458,19 +581,19 @@ class Scene:
         rng = np.random.default_rng(11)
         span = H - HORIZON - 16
         waves = []
-        for _ in range(150):           # wavelets across the whole sea, denser toward the horizon
+        for _ in range(round(150 * W / K / 2048)):           # wavelets across the whole sea, denser toward the horizon
             d = rng.uniform(0, 1) ** 1.5
             waves.append(dict(d=d, x=rng.uniform(-100, W + 100), y=HORIZON + 14 + span * d,
-                              L=(26 + 230 * d) * rng.uniform(0.45, 1.0), th=1.5 + 5.5 * d,
-                              amp=10 + 46 * d, k=int(rng.integers(1, 3)), ph=rng.uniform(0, 1),
+                              L=(26 + 230 * d) * U * rng.uniform(0.45, 1.0), th=(1.5 + 5.5 * d) * U,
+                              amp=(10 + 46 * d) * U, k=int(rng.integers(1, 3)), ph=rng.uniform(0, 1),
                               fk=int(rng.integers(1, 4)), fph=rng.uniform(0, 1), moon=False))
         mx = self.moon_c[0]
-        for _ in range(70):            # the moon path: more, brighter wavelets under the moon
+        for _ in range(round(70 * W / K / 2048)):            # the moon path: more, brighter wavelets under the moon
             d = rng.uniform(0, 1) ** 1.2
             spread = self.moon_rad * (0.55 + 1.4 * d)
             waves.append(dict(d=d, x=mx + rng.normal(0, 0.55) * spread, y=HORIZON + 12 + span * d,
-                              L=(30 + 120 * d) * rng.uniform(0.5, 1.0), th=1.5 + 5 * d,
-                              amp=4 + 14 * d, k=int(rng.integers(1, 3)), ph=rng.uniform(0, 1),
+                              L=(30 + 120 * d) * U * rng.uniform(0.5, 1.0), th=(1.5 + 5 * d) * U,
+                              amp=(4 + 14 * d) * U, k=int(rng.integers(1, 3)), ph=rng.uniform(0, 1),
                               fk=int(rng.integers(2, 5)), fph=rng.uniform(0, 1), moon=True))
         self.waves = sorted(waves, key=lambda w: w["y"])
         self.water_glow = glow_sprite(int(self.moon_rad * 2.6), power=1.6, color=(0xC9, 0xB0, 0xFF))
@@ -516,7 +639,7 @@ class Scene:
         pw, ph = self.plane.size
         x0, x1 = -pw - 60, W + pw + 60
         def pos(v):
-            return x0 + (x1 - x0) * v, 300 - 250 * v - 40 * math.sin(math.pi * v)
+            return x0 + (x1 - x0) * v, PLANE_Y0 - PLANE_DY * v - 40 * U * math.sin(math.pi * v)
         x, y = pos(u)
         xa, ya = pos(min(u + 0.002, 1))
         heading = math.degrees(math.atan2(ya - y, xa - x))          # screen angle of travel
@@ -550,7 +673,7 @@ class Scene:
             e = p ** 1.15
             a = b["ang"] + b["curl"] * e
             x = b["sx"] + b["dist"] * e * math.cos(a) + 6 * math.sin(tau * (2 * t + b["ph"]))
-            y = b["sy"] + b["dist"] * e * math.sin(a) - 80 * e
+            y = b["sy"] + b["dist"] * e * math.sin(a) - 80 * U * e
             alpha = min(1.0, p / 0.08) * min(1.0, (1 - p) / 0.25)
             scale = 0.6 + 0.9 * e                                      # sprite is 2× — 1.2×…3× poster size
             flap = 0.5 + 0.5 * abs(math.cos(tau * (7 * t + b["ph"])))
@@ -578,7 +701,7 @@ class Scene:
         img.alpha_composite(wi, self.wheel_xy)
         for pimg, px, py, ph in self.palms:
             pad = 16
-            img.alpha_composite(sway(pimg, t, 13.0, ph, pad), (px - pad, py))
+            img.alpha_composite(sway(pimg, t, 13.0 * U, ph, pad), (px - pad, py))
         self._birds(img, t)
         self._sea(img, t)
         ImageDraw.Draw(img).rectangle([0, HORIZON - 2, W, HORIZON + 8], fill=PLUM + (255,))
@@ -617,6 +740,16 @@ def main():
     recolor_svg(os.path.join(SUMMER, "icons", "check-circle.svg"), os.path.join(OUT, "icons", "check-circle.svg"), {"#F3746F": "#4D0CFE"})
     recolor_svg(os.path.join(SUMMER, "icons", "outline-calendar.svg"), os.path.join(OUT, "icons", "outline-calendar.svg"), {"#483F3B": "#422580"})
 
+    if "--mobile" in sys.argv:
+        use_mobile()
+        print("scene (mobile, portrait)")
+        scene = Scene(build_layers(src[0]), SECONDS)
+        scene.frame(0.0).resize((720, 1280), Image.LANCZOS).save(
+            os.path.join(OUT, "hero-poster-mobile.jpg"), quality=86, optimize=True, progressive=True)
+        if "--no-video" not in sys.argv:
+            encode(scene, os.path.join(OUT, "hero-video-mobile.mp4"))
+        return
+
     print("scene")
     scene = Scene(build_layers(src[0]), SECONDS)
     f0 = scene.frame(0.0)
@@ -629,18 +762,32 @@ def main():
 
     if "--no-video" in sys.argv:
         return
-    print("video")
+    encode(scene, os.path.join(OUT, "hero-video.mp4"))
+
+
+_SCENE = None
+
+
+def _frame_bytes(t):
+    return _SCENE.frame(t).tobytes()
+
+
+def encode(scene, out):
+    print("video", os.path.basename(out))
     n = FPS * SECONDS
-    out = os.path.join(OUT, "hero-video.mp4")
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
            "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-pix_fmt", "yuv420p",
            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", "-an", out]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for i in range(n):
-        proc.stdin.write(scene.frame(i / n).tobytes())
-        if i % 24 == 0:
-            print(f"  frame {i}/{n}")
+    # frames are independent: render them on several cores (fork shares the prepared scene)
+    global _SCENE
+    _SCENE = scene
+    with multiprocessing.get_context("fork").Pool(max(1, (os.cpu_count() or 2) - 2)) as pool:
+        for i, data in enumerate(pool.imap(_frame_bytes, [i / n for i in range(n)])):
+            proc.stdin.write(data)
+            if i % 48 == 0:
+                print(f"  frame {i}/{n}")
     proc.stdin.close()
     proc.wait()
     print("  ->", out, os.path.getsize(out) // 1024, "KB")
